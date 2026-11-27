@@ -9,6 +9,6 @@ test.xml
 # derived from docs/example/schema.rng when validating the example
 *.harvested.sch
 # release bundles (tools/bundle-zip.py, tools/release.py) in build/release/, the
-# Zenodo deposit in build/zenodo/; dist/ was their place until now
+# Zenodo deposit in build/zenodo/; dist/ keeps the newest zip and source
 build/
 dist/
