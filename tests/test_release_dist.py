@@ -3,10 +3,10 @@
 # This file is part of py-schematron. See the LICENSE file for details.
 """Pruebas de lo que tools/release.py guarda en dist/ al final de una versión.
 
-Se guardan el zip (también el del código de la extensión) y el código fuente
-del depósito, cada uno en lugar de sus versiones anteriores; nada más (ni el
-.vsix, ni las firmas, ni SHA256SUMS),
-y lo que no es de otra versión del mismo archivo no se toca.  Todo ocurre en
+Se guardan el zip (también el del código de la extensión), el .vsix de la
+extensión y el código fuente del depósito, cada uno en lugar de sus versiones
+anteriores; nada más (ni las firmas, ni SHA256SUMS), y lo que no es de otra
+versión del mismo archivo no se toca.  Todo ocurre en
 una carpeta temporal: nunca en el dist/ del proyecto.
 """
 
@@ -54,16 +54,20 @@ class KeepInDistTest(unittest.TestCase):
                           "py-schematron-v.2.1.zip", "py-schematron.el-v.0.3.0.zip"])
         self.assertEqual((self.dist / "py-schematron-v.2.1.zip").read_text(), "new")
 
-    def test_the_vsix_is_not_kept(self):
+    def test_the_vsix_is_kept_too(self):
         self.dist.mkdir()
         (self.dist / "py-schematron-vscode-v.0.6.0.zip").write_text("old")
+        (self.dist / "validate-schematron-0.6.0.vsix").write_text("old")
         kept = release.keep_in_dist([self.made("validate-schematron-0.6.1.vsix"),
+                                     self.made("validate-schematron-0.6.1.vsix.asc"),
                                      self.made("py-schematron-vscode-v.0.6.1.zip"),
                                      self.made("py-schematron-vscode-0.6.1-source.tar.gz")], self.dist)
-        self.assertEqual([p.name for p in kept], ["py-schematron-vscode-v.0.6.1.zip",
+        self.assertEqual([p.name for p in kept], ["validate-schematron-0.6.1.vsix",
+                                                  "py-schematron-vscode-v.0.6.1.zip",
                                                   "py-schematron-vscode-0.6.1-source.tar.gz"])
         self.assertEqual(sorted(p.name for p in self.dist.iterdir()),
-                         ["py-schematron-vscode-0.6.1-source.tar.gz", "py-schematron-vscode-v.0.6.1.zip"])
+                         ["py-schematron-vscode-0.6.1-source.tar.gz", "py-schematron-vscode-v.0.6.1.zip",
+                          "validate-schematron-0.6.1.vsix"])
 
     def test_the_extension_publishes_a_zip_of_its_source(self):
         # La extensión publica el .vsix y, aparte, el zip de su código
@@ -87,6 +91,7 @@ class KeepInDistTest(unittest.TestCase):
                               ("py-schematron.el-v.0.3.0.zip", "py-schematron.el-v.*.zip"),
                               ("ODD2RNG-1.0-source.tar.gz", "ODD2RNG-*-source.tar.gz"),
                               ("py-schematron-vscode-v.0.6.1.zip", "py-schematron-vscode-v.*.zip"),
+                              ("validate-schematron-0.6.1.vsix", "validate-schematron-*.vsix"),
                               ("py-schematron-vscode-0.6.1rc1-source.tar.gz",
                                "py-schematron-vscode-*-source.tar.gz")):
             self.assertEqual(release.older_versions(name), pattern)

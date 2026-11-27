@@ -606,7 +606,8 @@ registro de cambios, y antes comprueba que su copia de `py-schematron.py`
 sea igual a esta. El zip, su firma y `SHA256SUMS` se hacen en
 `build/release/`, y el depósito para Zenodo en `build/zenodo/`; las dos
 carpetas se borran al final, cuando todo está publicado. Solo quedan, en
-`dist/`, el zip y el código fuente del depósito, el más nuevo de cada uno.
+`dist/`, el zip (y el `.vsix`, en la extensión de VS Code) y el código
+fuente del depósito, el más nuevo de cada uno.
 
 ## 4. Configuración y caché
 
