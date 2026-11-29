@@ -19,6 +19,10 @@ momento.
 
 ## Sin publicar
 
+- El informe de texto concuerda en número cuando hay una sola
+  infracción: «1 infracción» (decía «1 infracciones») y «detalle
+  (primera)» (decía «primeras 1»).
+
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el
   director del proyecto), los idiomas, el copyright, el repositorio en

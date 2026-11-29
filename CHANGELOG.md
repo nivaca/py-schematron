@@ -18,6 +18,10 @@ since 2.0. Each entry uses the names of its time.
 
 ## Unreleased
 
+- The text report agrees in number with one offender: "1 infracción"
+  (it said "1 infracciones") and "detalle (primera)" (it said
+  "primeras 1").
+
 - `tools/zenodo.py`: the description of the deposit is now the whole
   README of the tag, in HTML. The draft also gets the contributor (the
   project leader), the languages, the copyright, the repository on GitHub,

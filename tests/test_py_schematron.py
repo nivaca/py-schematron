@@ -187,7 +187,7 @@ class TestBasics(Base):
         d = self.write("d.xml", tei('<p>a</p>\n<p xml:id="pb">b</p>'))
         code, out, _ = self.run_script("-v", "-s", s, d)
         self.assertEqual(code, 1)
-        self.assertIn("1 infracciones", out)
+        self.assertIn("1 infracción ", out)
         self.assertRegex(out, r"l\.\s+3\s+\[pb\]\s+p is b")
 
 
