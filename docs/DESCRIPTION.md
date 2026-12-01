@@ -412,7 +412,7 @@ on a small web server, that *Go to Rule* opens the schema at the
 assert, and what *About* shows; on request
 (`SCHEMATRON_IT_SETUP=1`) it also runs *Install saxonche and lxml*
 for real, into a temporary home folder.  The unit tests also run on GitHub
-Actions at every push, on Linux and Windows.
+Actions at every push, on Linux, and on Windows when started by hand.
 
 The Emacs package has 52 ERT tests, run in a batch Emacs.  Some need no
 Python: they read the reports of py-schematron.py and jing, find the
@@ -460,7 +460,7 @@ the Emacs package before the tests, and the tests of both plugins run on
 Windows as well as Linux, and on macOS for each release.  The zip of
 each release is tried by unzipping it and running it, and a job of the
 GitHub workflow installs the program with `installers/` and validates a
-document with the installed command, on Linux and Windows at every push
-and on macOS for each release.  The program has now around 2,700 lines
+document with the installed command, on Linux at every push, and on
+Windows and macOS when the workflow is started by hand.  The program has now around 2,700 lines
 of Python and shell; the extension, around 800 of TypeScript, and the
 Emacs package, around 1,550 of Emacs Lisp.
