@@ -607,9 +607,9 @@ releases the version in `py-schematron.py`, with the notes of its row in
 the version history (§11) or those of `--notes FILE`. It checks that the
 tree is committed and the tag new, runs the tests, makes the zip
 (`tools/bundle-zip.py`), tags the commit, pushes `main` and the tag to
-Codeberg and GitHub, makes the release on both (with `tea` and `gh`),
-attaches the zip, and downloads it from both to compare it with the local
-one. A step already done is skipped, so after a failure it can be run again.
+GitHub and Codeberg, makes the release on both (with `gh`, then with
+Codeberg's API through `tools/codeberg.py`), attaches the zip, and
+downloads it from both to compare it with the local one. A step already done is skipped, so after a failure it can be run again.
 When `PY_SCHEMATRON_CORPUS` names your documents, it also runs the corpus
 check (§2.3) after the tests, and stops if any result changed;
 `--accept-corpus-changes` lets it go on when the change is meant. In each

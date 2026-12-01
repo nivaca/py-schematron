@@ -620,8 +620,9 @@ publica la versión de `py-schematron.py`, con las notas de su fila en el
 historial de versiones (§11) o las de `--notes ARCHIVO`. Comprueba que todo
 esté guardado en git y que la etiqueta sea nueva, corre las pruebas, hace el
 zip (`tools/bundle-zip.py`), etiqueta el commit, sube `main` y la etiqueta a
-Codeberg y a GitHub, crea la versión en ambos (con `tea` y `gh`), adjunta el
-zip y lo descarga de ambos para compararlo con el local. Un paso ya hecho se
+GitHub y a Codeberg, crea la versión en ambos (con `gh`, y luego con la API
+de Codeberg mediante `tools/codeberg.py`), adjunta el zip y lo descarga de
+ambos para compararlo con el local. Un paso ya hecho se
 salta, así que tras un fallo basta con volver a correrlo. Si
 `PY_SCHEMATRON_CORPUS` indica tus documentos, corre además la comprobación
 del corpus (§2.3) después de las pruebas, y se detiene si algún resultado

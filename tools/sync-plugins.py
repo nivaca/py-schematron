@@ -10,9 +10,9 @@ La extensión de VS Code (py-schematron-vscode) y el paquete de Emacs
 raíz de su repositorio, para que cada uno se instale por sí solo.  Este script
 copia allí el py-schematron.py de este repositorio, por omisión en los clones
 vecinos de este (../py-schematron.el y ../py-schematron-vscode), y dice qué
-copias cambiaron y desde qué versión.  Copia también tools/release.py y
-tools/zenodo.py, el script de publicación y la herramienta de Zenodo que
-comparten los tres repositorios, y los instaladores (installers/install.py,
+copias cambiaron y desde qué versión.  Copia también tools/release.py,
+tools/codeberg.py y tools/zenodo.py, el script de publicación y las
+herramientas de Codeberg y de Zenodo que comparten los tres repositorios, y los instaladores (installers/install.py,
 install.sh e install.ps1), que los complementos ejecutan cuando se les
 pide instalar saxonche y lxml.  No hace ningún commit: después de una copia,
 hay que hacerlo en el complemento y decir en su registro de cambios qué versión
@@ -36,7 +36,7 @@ from pathlib import Path  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "py-schematron.py"
-FILES = ("py-schematron.py", "tools/release.py", "tools/zenodo.py",     # (copied to the same place)
+FILES = ("py-schematron.py", "tools/release.py", "tools/codeberg.py", "tools/zenodo.py",  # (copied to the same place)
          # los complementos los ejecutan desde su propia carpeta
          "installers/install.py", "installers/install.sh", "installers/install.ps1")
 PLUGINS = {"emacs": "py-schematron.el", "vscode": "py-schematron-vscode"}
