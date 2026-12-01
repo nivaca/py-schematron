@@ -1,4 +1,4 @@
-# py-schematron 2.7: descripción
+# py-schematron 2.8: descripción
 
 ## Análisis
 

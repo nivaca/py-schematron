@@ -16,7 +16,7 @@ The main program was called `validate.py` until 1.11, `xmlvalidate.py`
 in 1.12, `py-xmlvalidate.py` from 1.13 to 1.21, and `py-schematron.py`
 since 2.0. Each entry uses the names of its time.
 
-## Unreleased
+## 2.8 — 2026-12-01
 
 - **One installer instead of two.** `py-schematron-install.py`, which
   linked a clone's scripts into `~/bin`, is gone: `installers/install.py

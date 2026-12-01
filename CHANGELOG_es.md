@@ -17,7 +17,7 @@ El programa principal se llamó `validate.py` hasta la 1.11,
 `py-schematron.py` desde la 2.0. Cada entrada usa los nombres de su
 momento.
 
-## Sin publicar
+## 2.8 — 2026-12-01
 
 - **Un solo instalador en lugar de dos.** `py-schematron-install.py`, que
   enlazaba los scripts de un clon en `~/bin`, desaparece:
