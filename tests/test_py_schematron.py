@@ -96,6 +96,8 @@ class Base(unittest.TestCase):
         (cls.tmp / "no-config").mkdir()
         cls.env = {k: v for k, v in os.environ.items() if k != "TEI_STYLESHEETS"}
         cls.env["ODD2RNG_CONFIG"] = str(cls.tmp / "no-config")
+        # ni la instalación que haya hecho el instalador en esta máquina
+        cls.env["XDG_DATA_HOME"] = cls.env["LOCALAPPDATA"] = str(cls.tmp / "no-data")
 
     @classmethod
     def tearDownClass(cls):
@@ -426,6 +428,18 @@ class TestSources(Base):
         finally:
             for folder in ("odds", "common"):
                 shutil.rmtree(self.bin / folder, ignore_errors=True)
+
+    @unittest.skipIf(sys.platform == "darwin", "macOS: the installer's folder is under HOME")
+    def test_odd_with_stylesheets_of_the_installer(self):
+        """The stylesheets that installers/install.py put in its program/
+        folder are found last: the plugins' copies of the script use them."""
+        data = self.dir / "data"
+        program = data / "py-schematron" / "program"
+        for folder in ("odds", "common"):
+            if (REPO / folder).is_dir():
+                shutil.copytree(REPO / folder, program / folder)
+        env = {"XDG_DATA_HOME": str(data), "LOCALAPPDATA": str(data)}
+        self.assert_odd_ok(self.odd_case(env=env), "(la instalación del instalador)")
 
     def test_fatal_error_in_json(self):
         """With --json, a fatal error still gives JSON: the message, and the

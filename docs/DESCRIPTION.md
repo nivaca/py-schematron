@@ -14,7 +14,7 @@ py-xmlvalidate); a companion script, py-schematron-all.py, also
 checks the structure with RelaxNG, and an extension for Visual Studio
 Code shows the same results in the editor, underlined as you type.
 Nicolas Vaughan made it in 2026, for the editions of the SMTrad project.
-Here I explain how it was made, in nine stages.
+Here I explain how it was made, in ten stages.
 
 It stands on four pieces of other people's work: Saxon, through saxonche
 (Saxon C), which evaluates the rules with XPath 3.1; lxml, which finds
@@ -358,11 +358,38 @@ The results come back in the order of the documents, so the report is
 the same as with one; on 32 editions, eight processes took 0.28 seconds
 instead of 0.65.
 
+10. Installing from the editor
+------------------------------
+
+With the installers, getting the plugins ready was one command in a
+terminal, but it was still a terminal, and the two libraries were the
+step where people got lost.  They could not simply go inside the
+plugins: saxonche and lxml are compiled for each system and for each
+version of Python, and one wheel of saxonche weighs almost 40 MB.  So
+the plugins now carry the installers instead, and run them on request:
+the command *Schematron: Install saxonche and lxml…* in VS Code (also a
+button of the error that says a library is missing), and `M-x
+py-schematron-setup` in Emacs.  `tools/sync-plugins.py` copies
+`installers/` into both, as it copies the program, and
+`tools/release.py` does not release a plugin whose copies differ.  Both
+ask first, show everything the installer prints, and, when it fails,
+give its last lines (that no Python 3.15 was found, for instance) and
+the usual causes; when it works, they check the open documents again
+with the new Python.
+
+Testing them found two problems.  The Emacs command started the
+installer in the buffer's folder, which may not exist, or may be
+remote; it now starts it in the installer's own folder.  And the
+installer downloads the two TEI stylesheets into its folder, where the
+plugins' copies of py-schematron.py did not look, so an ODD schema
+still failed after a successful setup.  Since then `-o` looks there
+too, last.
+
 Testing
 -------
 
 The tests of the plugins now live in their repositories.  The extension
-has 18 automated tests (`npm test`), run with Node's own
+has 22 automated tests (`npm test`), run with Node's own
 test runner.  They check how the reports of py-schematron.py and of
 jing become diagnostics, the severities, where the underlines start and
 end, and the error messages; one of them runs py-schematron.py from
@@ -372,10 +399,12 @@ its own: it checks that the errors land on the right lines and are
 visibly underlined, that a misspelt element is found, that unsaved
 changes are validated, that *Refresh Schema* picks up a schema changed
 on a small web server, that *Go to Rule* opens the schema at the
-assert, and what *About* shows.  The unit tests also run on GitHub
+assert, and what *About* shows; on request
+(`SCHEMATRON_IT_SETUP=1`) it also runs *Install saxonche and lxml*
+for real, into a temporary home folder.  The unit tests also run on GitHub
 Actions at every push, on Linux and Windows.
 
-The Emacs package has 46 ERT tests, run in a batch Emacs.  Some need no
+The Emacs package has 52 ERT tests, run in a batch Emacs.  Some need no
 Python: they read the reports of py-schematron.py and jing, find the
 script (also through a link like Straight's), and check the mending of
 nxml's XSD datatypes in a fresh Emacs.  The others run the real programs on
@@ -386,7 +415,10 @@ a remote schema refreshed from a small web server, a file outside
 the end of its report, trusting it on request, and that the backend
 itself refuses it), how jing is run (a program, a `jing.jar`, or the one
 in `JING_JAR`), the report buffer
-and its links, and that no process or temporary copy is left behind.
+and its links, that no process or temporary copy is left behind, and
+`M-x py-schematron-setup` with a fake installer that works and one that
+fails (and, with `PYSCH_SETUP=1`, the real one, into a temporary home
+folder).
 Through Flycheck, loaded from my own installation, they check the same
 lines, layers and underlines, unsaved text, the trust rule, and that
 turning the mode off leaves Flycheck as it found it.  With trang, they
@@ -399,12 +431,13 @@ check took 2.6 seconds, nxml had the schema 0.7 seconds later and found
 no errors, and inside an `<rdg>` it offered the 123 elements the schema
 allows there.
 
-py-schematron.py has 56 tests (`python3 -m unittest discover -s
-tests`), which run it, py-schematron-all.py and the installer on small
+py-schematron.py and its tools have 88 tests (`python3 tools/test.py`,
+each file in a process of its own), which run it, py-schematron-all.py and the installer on small
 documents and schemas made for each case, in a temporary folder: rules
 and messages, shadowing, `let`s at every level and `current()`, broken
 rules and the exit codes, malformed text, the sources of rules (`-s`,
-`-r`, an ODD, `<?xml-model?>`, `--as`), the cache and a damaged cached
+`-r`, an ODD, `<?xml-model?>`, `--as`), where the TEI stylesheets are
+found (the installer's folder among them), the cache and a damaged cached
 copy, and a remote schema served by a small web server.  Run against
 version 1.17, exactly the six tests of what 1.18 changed fail.  Each
 change is also compared before and after on the editions and on the

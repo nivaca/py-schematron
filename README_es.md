@@ -259,6 +259,15 @@ aquí, para versiones anteriores u otros usos:
 Un Python indicado en el ajuste del complemento (`schematron.pythonPath` en
 VS Code, `py-schematron-python` en Emacs) sigue teniendo prioridad.
 
+Los complementos pueden además ejecutar este instalador por sí mismos, sin
+que haya que escribir nada en un terminal: cada uno lleva una copia de
+`installers/` y la ejecuta cuando se le pide, con la orden *Schematron:
+Install saxonche and lxml…* en VS Code o `M-x py-schematron-setup` en Emacs.
+Los dos preguntan antes, muestran todo lo que el instalador escribe y, si
+falla, dan su motivo y las causas habituales. Las copias de
+`py-schematron.py` que llevan los complementos usan también las dos hojas de
+TEI que el instalador descarga, para los esquemas ODD.
+
 #### Si algo sale mal
 
 | Lo que ves | Qué hacer |
@@ -317,8 +326,10 @@ oXygen), `-o` puede usarlas en lugar de copias junto al script. Busca, en
 este orden, en `--stylesheets CARPETA`, la variable de entorno
 `TEI_STYLESHEETS`, el ajuste `stylesheets` del archivo de configuración de
 [ODD2RNG](https://codeberg.org/nivaca/ODD2RNG)
-(`~/.config/odd2rng/config.toml`) y, por último, en `odds/` y `common/`
-junto al script. `py-schematron.py --about` dice qué carpeta usa.
+(`~/.config/odd2rng/config.toml`), en `odds/` y `common/` junto al script
+y, por último, en las que descargó el instalador (en su carpeta `program/`,
+§2.1), que es como las encuentran las copias del script que llevan los
+complementos. `py-schematron.py --about` dice qué carpeta usa.
 
 #### Las órdenes en `~/bin`
 
@@ -423,7 +434,7 @@ esquema se **autodetecta** de las PIs `<?xml-model?>` del primer documento
 | `--refresh` | Con autodetección: volver a descargar un esquema remoto aunque esté en caché |
 | `--json` | Informe legible por máquina en stdout: todas las infracciones (pattern, contexto, assert/report, `role`, mensaje, texto interpolado, `fn:path`, línea, `xml:id`), errores XPath por regla y la fuente del esquema; ignora `-v`/`--max`. Un documento mal formado se convierte en una entrada `error` en lugar de abortar la corrida. Los mensajes de progreso siguen yendo a stderr y, desde la 1.21, también están en `events`, un objeto por mensaje, con un `kind` estable (`xml-model`, `download`, `cache`, `extraction`, `harvest`, `schema`, `warning`), el mensaje y sus datos (`url`, `file`, `patterns`…). Un error fatal (código 3) también da JSON: `{"version", "error", "events"}`. Los complementos leen esto, no stderr. Desde la 1.21 cada infracción y cada error XPath tiene además `rule`, `{"file", "line"}` de su assert o report: en el ODD o el RelaxNG de donde viene, con `-o`, `-r` o la autodetección (el archivo que se edita), no en el `.sch` que se hace a partir de ellos; los complementos lo usan para saltar a la regla |
 | `--as RUTA` | Con un único documento: tratarlo como si estuviera en RUTA, para resolver los hrefs relativos de `xml-model` y para el nombre en el informe. La extensión de VS Code lo usa para validar el texto sin guardar a partir de una copia temporal |
-| `--stylesheets CARPETA` | Las TEI Stylesheets para `-o`, en lugar de `TEI_STYLESHEETS`, la configuración de ODD2RNG u `odds/` junto al script (§2) |
+| `--stylesheets CARPETA` | Las TEI Stylesheets para `-o`, en lugar de `TEI_STYLESHEETS`, la configuración de ODD2RNG, `odds/` junto al script o las del instalador (§2) |
 | `--about` | Qué es este programa, quién lo hizo, su licencia y dónde está, y con qué corre aquí: Python, saxonche, lxml, Saxon, la carpeta del caché y si están las hojas de estilo de TEI para `-o`. Con `--version`, las únicas opciones que no necesitan documento |
 
 Las tres fuentes explícitas son mutuamente excluyentes; si no se da ninguna,
@@ -519,13 +530,15 @@ el editor y en el panel Problemas:
   pudo ejecutarse.
 - **Órdenes** (Ctrl+Shift+P, "Schematron"): *Validate Current File*,
   *Refresh Schema* (volver a descargar un esquema remoto que cambió),
-  *Select Python Interpreter…*, *Show Output* y *Clear Diagnostics*.
+  *Install saxonche and lxml…*, *Select Python Interpreter…*, *Go to
+  Rule*, *Show Output*, *Clear Diagnostics* y *About*.
 
 **Instalación:** desde la vista de extensiones (busca "Schematron
 Validator"), o con el `.vsix` de una versión publicada de
 py-schematron-vscode y `code --install-extension validate-schematron-*.vsix`.
-Luego indica en `schematron.pythonPath` un Python que tenga saxonche y lxml
-(la extensión ofrece elegirlo si hace falta). Ajustes, requisitos, cómo
+Luego ejecuta *Schematron: Install saxonche and lxml…*, que los instala con
+la copia del instalador de py-schematron que trae la extensión (§2.1); o
+indica en `schematron.pythonPath` un Python que los tenga. Ajustes, requisitos, cómo
 compilarla y otros detalles en su
 [README](https://codeberg.org/nivaca/py-schematron-vscode#schematron-validator-for-vs-code) (en inglés).
 
@@ -555,7 +568,9 @@ comprobación nueva cancela la que sigue en marcha.
 ```
 
 o con package-vc, `(package-vc-install '(py-schematron :url
-"https://codeberg.org/nivaca/py-schematron.el"))`. Flymake solo comprueba los archivos de
+"https://codeberg.org/nivaca/py-schematron.el"))`. Luego `M-x
+py-schematron-setup` instala saxonche y lxml con la copia del instalador de
+py-schematron que trae el paquete (§2.1). Flymake solo comprueba los archivos de
 `trusted-content`, y el paquete respeta esa regla también con Flycheck:
 Saxon ejecuta el esquema que nombra el documento, y su XPath puede leer
 archivos y pedir URL. Hasta la versión 0.2.0 el paquete estaba en la
@@ -581,7 +596,9 @@ copias cambiaron y desde qué versión. No hace commits: la copia se guarda y
 se publica después en cada complemento, cuyo registro de cambios dice qué
 versión lleva. También copia `tools/release.py`, el script de publicación que
 comparten los tres repositorios (ODD2RNG también lo usa, con una copia
-hecha a mano).
+hecha a mano), y los instaladores (`installers/install.sh`, `install.ps1` e
+`install.py`), que los complementos ejecutan cuando se les pide instalar
+saxonche y lxml.
 
 ### 3.5 Publicar una versión
 

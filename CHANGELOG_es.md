@@ -19,6 +19,20 @@ momento.
 
 ## Sin publicar
 
+- **Los complementos de los editores pueden instalar saxonche y lxml por
+  sí mismos.** Cada uno lleva una copia de `installers/` (`install.sh`,
+  `install.ps1`, `install.py`) y la ejecuta cuando se le pide: la orden
+  *Schematron: Install saxonche and lxml…* en VS Code, `M-x
+  py-schematron-setup` en Emacs. `tools/sync-plugins.py` copia los
+  instaladores en los complementos junto con el programa, y
+  `tools/release.py` no publica un complemento cuyas copias difieran de
+  estas.
+- `-o` encuentra también las TEI Stylesheets en la carpeta del instalador
+  (`…/py-schematron/program/odds/`), después de `odds/` junto al script: así
+  las copias del programa que llevan los complementos usan las hojas que el
+  instalador descargó. Cuando no encuentra ninguna, el error dice que el
+  instalador las descarga. Una prueba más.
+
 - El informe de texto concuerda en número cuando hay una sola
   infracción: «1 infracción» (decía «1 infracciones») y «detalle
   (primera)» (decía «primeras 1»).

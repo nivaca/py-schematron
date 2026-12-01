@@ -18,6 +18,19 @@ since 2.0. Each entry uses the names of its time.
 
 ## Unreleased
 
+- **The editor plugins can install saxonche and lxml themselves.** Each
+  carries a copy of `installers/` (`install.sh`, `install.ps1`,
+  `install.py`), and runs it on request: the command *Schematron: Install
+  saxonche and lxml…* in VS Code, `M-x py-schematron-setup` in Emacs.
+  `tools/sync-plugins.py` copies the installers into the plugins with the
+  program, and `tools/release.py` refuses to release a plugin whose copies
+  differ from these.
+- `-o` also finds the TEI Stylesheets in the installer's folder
+  (`…/py-schematron/program/odds/`), after `odds/` next to the script: the
+  copies of the program in the plugins then use the stylesheets that the
+  installer downloaded. When none are found, the error says that the
+  installer downloads them. One test more.
+
 - The text report agrees in number with one offender: "1 infracción"
   (it said "1 infracciones") and "detalle (primera)" (it said
   "primeras 1").

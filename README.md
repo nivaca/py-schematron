@@ -255,6 +255,14 @@ uses:
 A Python named in the plugin's setting (`schematron.pythonPath` in VS Code,
 `py-schematron-python` in Emacs) still takes precedence.
 
+The plugins can also run this installer themselves, so that nothing has to
+be typed in a terminal: each carries a copy of `installers/`, and runs it
+when asked, with the command *Schematron: Install saxonche and lxml…* in
+VS Code or `M-x py-schematron-setup` in Emacs. Both ask first, show
+everything the installer prints, and, if it fails, give its reason and the
+common causes. The plugins' copies of `py-schematron.py` also use the two
+TEI stylesheets that the installer downloads, for ODD schemas.
+
 #### If something goes wrong
 
 | What you see | What to do |
@@ -312,8 +320,10 @@ If you already have the TEI Stylesheets (a clone of
 order, at `--stylesheets DIR`, the environment variable `TEI_STYLESHEETS`,
 the `stylesheets` setting of
 [ODD2RNG](https://codeberg.org/nivaca/ODD2RNG)'s configuration file
-(`~/.config/odd2rng/config.toml`), and last `odds/` and `common/` next to
-the script. `py-schematron.py --about` says which folder it uses.
+(`~/.config/odd2rng/config.toml`), `odds/` and `common/` next to the
+script, and last the ones the installer downloaded (in its `program/`
+folder, §2.1), which is how the plugins' copies of the script find them.
+`py-schematron.py --about` says which folder it uses.
 
 #### The commands in `~/bin`
 
@@ -414,7 +424,7 @@ Since v1.2, the schema flags are **optional**: without them, the schema is
 | `--refresh` | With auto-detection: re-download a remote schema even if cached |
 | `--json` | Machine-readable report on stdout: every violation (pattern, context, assert/report, `role`, message, interpolated text, `fn:path`, line, `xml:id`), XPath errors per rule, and the schema source; ignores `-v`/`--max`. A malformed document becomes an `error` entry instead of aborting the run. Progress messages still go to stderr, and since 1.21 they are also in `events`, one object each, with a stable `kind` (`xml-model`, `download`, `cache`, `extraction`, `harvest`, `schema`, `warning`), the message, and their data (`url`, `file`, `patterns`…). A fatal error (exit 3) still gives JSON: `{"version", "error", "events"}`. The plugins read these, not stderr. Since 1.21 each violation and XPath error also has `rule`, `{"file", "line"}` of its assert or report: in the ODD or the RelaxNG it came from with `-o`, `-r` or auto-detection (the file one edits), not in the `.sch` made from them; the plugins use it to jump to the rule |
 | `--as PATH` | With a single document: treat it as if it were located at PATH, for resolving relative `xml-model` hrefs and for the name in the report. The VS Code extension uses it to validate unsaved text from a temporary copy |
-| `--stylesheets DIR` | The TEI Stylesheets for `-o`, instead of `TEI_STYLESHEETS`, ODD2RNG's configuration or `odds/` next to the script (§2) |
+| `--stylesheets DIR` | The TEI Stylesheets for `-o`, instead of `TEI_STYLESHEETS`, ODD2RNG's configuration, `odds/` next to the script or the installer's (§2) |
 | `--about` | What this program is, who made it, its licence and where it lives, and what it runs with here: Python, saxonche, lxml, Saxon, the cache folder, and whether the TEI stylesheets for `-o` are present. With `--version`, the only options that need no document |
 
 The three explicit sources are mutually exclusive; when none is given,
@@ -511,13 +521,15 @@ editor and the Problems panel:
   number of problems, or "failed" when validation could not run.
 - **Commands** (Ctrl+Shift+P, "Schematron"): *Validate Current File*,
   *Refresh Schema* (download a remote schema again after it changed),
-  *Select Python Interpreter…*, *Show Output* and *Clear Diagnostics*.
+  *Install saxonche and lxml…*, *Select Python Interpreter…*, *Go to
+  Rule*, *Show Output*, *Clear Diagnostics* and *About*.
 
 **Install:** from the Extensions view (search "Schematron Validator"), or
 with the `.vsix` of a release of py-schematron-vscode and
-`code --install-extension validate-schematron-*.vsix`. Then point
-`schematron.pythonPath` at a Python that has saxonche and lxml (the
-extension offers to choose one if needed). Settings, requirements, building
+`code --install-extension validate-schematron-*.vsix`. Then run
+*Schematron: Install saxonche and lxml…*, which installs them with the
+copy of py-schematron's installer that comes with the extension (§2.1);
+or point `schematron.pythonPath` at a Python that has them. Settings, requirements, building
 from source and details are in its
 [README](https://codeberg.org/nivaca/py-schematron-vscode#schematron-validator-for-vs-code).
 
@@ -546,7 +558,9 @@ a private temporary copy, and a new check cancels the one still running.
 ```
 
 or with package-vc, `(package-vc-install '(py-schematron :url
-"https://codeberg.org/nivaca/py-schematron.el"))`. Flymake checks only files in `trusted-content`, and the
+"https://codeberg.org/nivaca/py-schematron.el"))`. Then `M-x
+py-schematron-setup` installs saxonche and lxml with the copy of
+py-schematron's installer that comes with the package (§2.1). Flymake checks only files in `trusted-content`, and the
 package keeps that rule with Flycheck too, because the schema a document
 names is run by Saxon, and its XPath can read files and fetch URLs. Until
 version 0.2.0 the package was in the `emacs/` folder of this repository;
@@ -569,7 +583,9 @@ copies it into the clones of the two plugins next to this repository
 changed, from which version. It commits nothing: the copy is then committed
 and released in each plugin, whose changelog says which version it carries.
 It copies `tools/release.py` too, the release script the three repositories
-share (ODD2RNG uses it as well, with a copy made by hand).
+share (ODD2RNG uses it as well, with a copy made by hand), and the
+installers (`installers/install.sh`, `install.ps1` and `install.py`), which
+the plugins run when asked to install saxonche and lxml.
 
 ### 3.5 Releases
 
