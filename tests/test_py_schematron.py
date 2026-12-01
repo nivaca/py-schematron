@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 # This file is part of py-schematron. See the LICENSE file for details.
-"""Tests of py-schematron.py, py-schematron-all.sh and
-py-schematron-install.py.
+"""Tests of py-schematron.py and py-schematron-all.py (installers/install.py
+has its own, in test_installers.py).
 
     python3 -m unittest discover -s tests -v
 
@@ -87,8 +87,7 @@ class Base(unittest.TestCase):
         cls.tmp = Path(tempfile.mkdtemp(prefix="pysch-tests-"))
         cls.bin = cls.tmp / "bin"
         cls.bin.mkdir()
-        for name in ("py-schematron.py", "py-schematron-all.py", "py-schematron-all.sh",
-                     "py-schematron-install.py"):
+        for name in ("py-schematron.py", "py-schematron-all.py", "py-schematron-all.sh"):
             shutil.copy2(REPO / name, cls.bin / name)
         cls.script = cls.bin / "py-schematron.py"
         # (the user's own settings must not change the results: no ODD2RNG
@@ -674,52 +673,6 @@ class TestAllLayersPython(TestAllLayers):
             code, out = self.all(*args)
             self.assertEqual(code, 4, f"{args}: {out}")
             self.assertIn(message, out)
-
-
-# ------------------------------------------------- py-schematron-install.py
-
-class TestInstaller(Base):
-
-    def install(self, *args):
-        p = subprocess.run([sys.executable, str(self.bin / "py-schematron-install.py"), *map(str, args)],
-                           capture_output=True, text=True, timeout=120)
-        return p.returncode, p.stdout + p.stderr
-
-    def test_links_and_uninstall(self):
-        target = self.dir / "mybin"
-        code, out = self.install("--bin", target)
-        self.assertEqual(code, 0, out)
-        for name in ("py-schematron.py", "py-schematron-all.py", "py-schematron-all.sh"):
-            link = target / name
-            self.assertTrue(link.is_symlink())
-            self.assertEqual(link.resolve(), (self.bin / name).resolve())
-        code, out = self.install("--bin", target, "--uninstall")
-        self.assertEqual(code, 0, out)
-        self.assertEqual(list(target.iterdir()), [])
-
-    def test_old_links_are_removed(self):
-        """The links of the former names (py-xmlvalidate, until 1.21) go: a
-        dangling one, as after the folder was renamed; a link of that name
-        to something else stays."""
-        target = self.dir / "bin"
-        target.mkdir()
-        (target / "py-xmlvalidate.py").symlink_to(self.dir / "gone" / "py-xmlvalidate.py")
-        other = self.write("other.sh", "#!/bin/sh\n")
-        (target / "py-xmlvalidate-all.sh").symlink_to(other)
-        code, out = self.install("--bin", target)
-        self.assertEqual(code, 0, out)
-        self.assertFalse((target / "py-xmlvalidate.py").is_symlink())
-        self.assertIn("the former name", out)
-        self.assertTrue((target / "py-xmlvalidate-all.sh").is_symlink())   # (not ours)
-        self.assertTrue((target / "py-schematron.py").is_symlink())
-
-    def test_a_file_is_left_alone(self):
-        target = self.dir / "mybin"
-        target.mkdir()
-        (target / "py-schematron.py").write_text("mine")
-        code, out = self.install("--bin", target, "--force")
-        self.assertEqual(code, 1)
-        self.assertEqual((target / "py-schematron.py").read_text(), "mine")
 
 
 if __name__ == "__main__":

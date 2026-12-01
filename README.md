@@ -191,8 +191,8 @@ and, in the folder it makes, run `py installers\install.py --from .`.
    folder's `bin\`, which it adds to your PATH (Windows).
 
 A command of the same name that the installer did not make, such as a link
-made from a clone by `py-schematron-install.py` (§2.2), is left alone; the
-installer says so, and `--force` replaces it.
+to a clone made with `--link` (§2.2), is left alone; the installer says so,
+and `--force` replaces it.
 
 #### Updating, options, uninstalling
 
@@ -303,7 +303,7 @@ py-schematron/
 ├── py-schematron.py
 ├── py-schematron-all.py
 ├── py-schematron-all.sh        (the former name of py-schematron-all.py)
-├── py-schematron-install.py
+├── installers/                 (the installer of §2.1, also --link below)
 ├── odds/
 │   └── extract-isosch.xsl
 └── common/
@@ -328,25 +328,31 @@ folder, §2.1), which is how the plugins' copies of the script find them.
 #### The commands in `~/bin`
 
 
-To run the scripts by name from any folder, link them into `~/bin`:
+To run the clone's scripts by name from any folder, the installer of §2.1
+links them, with `--link`:
 
 ```sh
-python3 py-schematron-install.py
+sh installers/install.sh --link
 ```
 
-It makes symbolic links, `~/bin/py-schematron.py` and
-`~/bin/py-schematron-all.py` (and `~/bin/py-schematron-all.sh`, its former
-name), that point to this folder, so a `git pull`
-here updates the commands at once; run it again after moving the folder.
-An existing file or another link with the same name is left alone
-(`--force` replaces another link, never a file). `--uninstall` removes only
-its own links, and `--bin FOLDER` puts them somewhere else.
+Instead of installing a release, it makes symbolic links,
+`py-schematron.py` and `py-schematron-all.py` (and `py-schematron-all.sh`,
+its former name), in `~/bin` if it exists or else in `~/.local/bin`, that
+point to this folder, so a `git pull` here updates the commands at once;
+run it again after moving the folder. It downloads nothing and makes no
+Python environment. It replaces the commands of a normal installation
+(§2.1); another link of the same name is left alone unless `--force`, and
+a file always. `--link --uninstall` removes only the links to this clone,
+and `--bin FOLDER` puts them somewhere else. The normal installation (and
+so the editor plugins, which run it) leaves these links alone.
 
-The commands run with the first `python3` on your PATH, which needs saxonche
-and lxml. The installer checks this and, if they are missing, shows the
-command that installs them (`python3 -m pip install --user saxonche lxml`).
-A virtual environment works as well, if its `bin/` folder comes first on
-your PATH.
+The linked commands run with the first `python3` on your PATH, which needs
+saxonche and lxml. The installer checks this and, if they are missing,
+shows the command that installs them (`python3 -m pip install --user
+saxonche lxml`). A virtual environment works as well, if its `bin/` folder
+comes first on your PATH. (Until this version, a separate script,
+`py-schematron-install.py`, made these links; `--link` replaces it, and
+recognises the links it made.)
 
 ### 2.3 Tests
 
@@ -358,7 +364,7 @@ runs the tests at once, each file in a process of its own, as many at a
 time as there are processors (`-j N` changes it; `-v` shows each file as
 it ends); `python3 -m unittest discover -s tests -v` runs them one after
 the other. Either way, they are the tests of `py-schematron.py`,
-`py-schematron-all.py` and `py-schematron-install.py`
+and `py-schematron-all.py`
 (`tests/test_py_schematron.py`), run with the Python that runs them,
 which needs saxonche and lxml; nothing else is needed. They write small
 documents and schemas for each case in a temporary folder, with their own
@@ -366,15 +372,18 @@ copy of the scripts, so nothing lands in this one:
 rules and messages, first-match shadowing, `let`s at every level and
 `current()`, broken rules and the exit codes, malformed documents, the
 sources of rules (`-s`, `-r`, `<?xml-model?>`, `--as`), the cache, a remote
-schema served from a small local web server, with `--refresh`, the text
-report, and the installer. The ODD tests need the TEI stylesheets in
+schema served from a small local web server, with `--refresh`, and the
+text report. The ODD tests need the TEI stylesheets in
 `odds/` and `common/`, and the tests of `py-schematron-all.py` need jing;
 without them they are skipped. The tests do not read your own
 `TEI_STYLESHEETS` or ODD2RNG configuration.
 
 `tests/test_installers.py` tests the installer of §2.1 without network or
 pip: the folders of each system, the commands it writes, an update that
-keeps the cache, a command it did not make, and the removal.
+keeps the cache, a command it did not make, and the removal; and `--link`:
+the links and their removal, the links of the former names, a file it
+leaves alone, that the normal installation leaves the links alone, and that
+it refuses to run outside a clone.
 
 The tests use small documents; the real ones are checked with
 

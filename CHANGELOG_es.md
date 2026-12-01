@@ -19,6 +19,15 @@ momento.
 
 ## Sin publicar
 
+- **Un solo instalador en lugar de dos.** `py-schematron-install.py`, que
+  enlazaba los scripts de un clon en `~/bin`, desaparece:
+  `installers/install.py --link` (`sh installers/install.sh --link`) lo
+  hace ahora, y reconoce los enlaces que aquel hizo. `--link --uninstall`
+  los quita. La instalación normal, la que ejecutan los complementos, deja
+  esos enlaces intactos, y `--link` reemplaza las órdenes de una
+  instalación normal. Los dos modos aceptan `--bin CARPETA`. Siete pruebas
+  de `--link` sustituyen a las tres del script anterior.
+
 - **Los complementos de los editores pueden instalar saxonche y lxml por
   sí mismos.** Cada uno lleva una copia de `installers/` (`install.sh`,
   `install.ps1`, `install.py`) y la ejecuta cuando se le pide: la orden

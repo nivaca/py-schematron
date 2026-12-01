@@ -18,6 +18,15 @@ since 2.0. Each entry uses the names of its time.
 
 ## Unreleased
 
+- **One installer instead of two.** `py-schematron-install.py`, which
+  linked a clone's scripts into `~/bin`, is gone: `installers/install.py
+  --link` (`sh installers/install.sh --link`) does it now, and recognises
+  the links it made. `--link --uninstall` removes them. The normal
+  installation, which the plugins run, leaves such links alone, and
+  `--link` replaces the commands of a normal installation. Both modes take
+  `--bin FOLDER`. Seven tests of `--link` replace the three of the old
+  script.
+
 - **The editor plugins can install saxonche and lxml themselves.** Each
   carries a copy of `installers/` (`install.sh`, `install.ps1`,
   `install.py`), and runs it on request: the command *Schematron: Install

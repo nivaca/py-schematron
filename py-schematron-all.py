@@ -94,7 +94,7 @@ def leer_argumentos(argv):
 
 def validador() -> Path:
     """py-schematron.py: junto a este script (siguiendo un enlace simbólico,
-    como el que crea py-schematron-install.py en ~/bin), o en el PATH."""
+    como el que crea installers/install.py --link en ~/bin), o en el PATH."""
     junto = Path(__file__).resolve().parent / 'py-schematron.py'
     if junto.is_file():
         return junto

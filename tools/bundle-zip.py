@@ -6,7 +6,7 @@
 
 build/release/py-schematron-v.VERSION.zip (la versión de py-schematron.py), con
 el programa en una carpeta del mismo nombre: py-schematron.py,
-py-schematron-all.sh, py-schematron-install.py, los README, la licencia
+py-schematron-all.sh, installers/, los README, la licencia
 y docs/ (las descripciones, las capturas y el ejemplo).  Se hace con los
 archivos que git sigue, así que no entra nada que solo exista en esta carpeta
 (las hojas de estilo de TEI en odds/ y common/, las cachés de esquemas, los

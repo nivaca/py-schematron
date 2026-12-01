@@ -144,6 +144,73 @@ class TestInstall(Base):
         self.assertIn("there is no py-schematron.py", str(e.exception))
 
 
+@unittest.skipIf(sys.platform == "win32", "--link is for Linux and macOS")
+class TestLink(Base):
+    """--link: the commands are links to this clone's scripts."""
+
+    def link(self, *args):
+        return install.main(["--link", "--bin", str(self.home / "mybin"), *args])
+
+    def test_links_and_uninstall(self):
+        self.assertEqual(self.link(), 0)
+        for name in install.LINKED:
+            command = self.home / "mybin" / name
+            self.assertTrue(command.is_symlink())
+            self.assertEqual(command.resolve(), (REPO / name).resolve())
+        self.assertEqual(self.link(), 0)                       # (again: nothing to do)
+        self.assertEqual(self.link("--uninstall"), 0)
+        self.assertEqual(list((self.home / "mybin").iterdir()), [])
+
+    def test_the_normal_installation_leaves_the_links_alone(self):
+        """The plugins run the normal installer: a developer's links stay."""
+        self.link()
+        self.run_installer("--from", str(REPO), "--bin", str(self.home / "mybin"))
+        self.assertTrue((self.home / "mybin" / "py-schematron.py").is_symlink())
+
+    def test_it_replaces_the_commands_of_the_normal_installation(self):
+        self.run_installer("--from", str(REPO), "--bin", str(self.home / "mybin"))
+        self.assertTrue(install.ours(self.home / "mybin" / "py-schematron.py"))
+        self.assertEqual(self.link(), 0)
+        self.assertTrue((self.home / "mybin" / "py-schematron.py").is_symlink())
+
+    def test_old_links_are_removed(self):
+        """The links of the former names (py-xmlvalidate, until 1.21) go: a
+        dangling one, as after the folder was renamed; a link of that name
+        to something else stays."""
+        target = self.home / "mybin"
+        target.mkdir()
+        (target / "py-xmlvalidate.py").symlink_to(self.home / "gone" / "py-xmlvalidate.py")
+        other = self.home / "other.sh"
+        other.write_text("#!/bin/sh\n")
+        (target / "py-xmlvalidate-all.sh").symlink_to(other)
+        self.assertEqual(self.link(), 0)
+        self.assertFalse((target / "py-xmlvalidate.py").is_symlink())
+        self.assertTrue((target / "py-xmlvalidate-all.sh").is_symlink())   # (not ours)
+
+    def test_a_file_is_left_alone(self):
+        target = self.home / "mybin"
+        target.mkdir()
+        (target / "py-schematron.py").write_text("mine")
+        self.assertEqual(self.link("--force"), 1)
+        self.assertEqual((target / "py-schematron.py").read_text(), "mine")
+
+    def test_only_from_a_clone(self):
+        """A copy of the installer outside a clone (the plugins', or one that
+        install.sh downloaded) says what --link needs."""
+        copy = self.home / "elsewhere" / "installers"
+        copy.mkdir(parents=True)
+        (copy / "install.py").write_bytes((REPO / "installers" / "install.py").read_bytes())
+        p = subprocess.run([sys.executable, str(copy / "install.py"), "--link", "--bin",
+                            str(self.home / "mybin")], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("Run it from a clone", p.stderr)
+        self.assertIn("py-schematron.py", p.stderr)
+
+    def test_link_takes_no_release_options(self):
+        with self.assertRaises(SystemExit):
+            install.main(["--link", "--from", str(REPO)])
+
+
 class TestLaunchers(unittest.TestCase):
     def test_the_launchers_are_there(self):
         sh = (REPO / "installers" / "install.sh").read_text()

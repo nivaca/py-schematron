@@ -385,6 +385,16 @@ plugins' copies of py-schematron.py did not look, so an ODD schema
 still failed after a successful setup.  Since then `-o` looks there
 too, last.
 
+With that, the repository had two install scripts side by side:
+`installers/install.py`, for those who use the program, and
+`py-schematron-install.py`, which linked a clone's scripts into `~/bin`
+for me, so that a `git pull` updated the commands.  Two installers in one
+folder were confusing, so the second became an option of the first,
+`--link`, and the old script went away.  The normal installation leaves
+such links alone (otherwise the plugins' setup would replace a
+developer's commands), and `--link` replaces the commands of a normal
+installation.
+
 Testing
 -------
 

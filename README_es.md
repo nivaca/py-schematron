@@ -193,9 +193,9 @@ descomprímelo y, en la carpeta que crea, ejecuta
    `py-schematron` y `py-schematron-all` en la carpeta `bin\` de su
    carpeta, que añade a tu PATH (Windows).
 
-Una orden del mismo nombre que no creó el instalador, como un enlace hecho
-desde un clon con `py-schematron-install.py` (§2.2), se deja intacta; el
-instalador lo dice, y `--force` la reemplaza.
+Una orden del mismo nombre que no creó el instalador, como un enlace a un
+clon hecho con `--link` (§2.2), se deja intacta; el instalador lo dice, y
+`--force` la reemplaza.
 
 #### Actualizar, opciones, desinstalar
 
@@ -309,7 +309,7 @@ py-schematron/
 ├── py-schematron.py
 ├── py-schematron-all.py
 ├── py-schematron-all.sh        (el nombre anterior de py-schematron-all.py)
-├── py-schematron-install.py
+├── installers/                 (el instalador de §2.1, también --link, abajo)
 ├── odds/
 │   └── extract-isosch.xsl
 └── common/
@@ -334,25 +334,31 @@ complementos. `py-schematron.py --about` dice qué carpeta usa.
 #### Las órdenes en `~/bin`
 
 
-Para llamar a los scripts por su nombre desde cualquier carpeta, enlázalos
-en `~/bin`:
+Para llamar a los scripts del clon por su nombre desde cualquier carpeta,
+el instalador de §2.1 los enlaza, con `--link`:
 
 ```sh
-python3 py-schematron-install.py
+sh installers/install.sh --link
 ```
 
-Crea enlaces simbólicos, `~/bin/py-schematron.py` y
-`~/bin/py-schematron-all.py` (y `~/bin/py-schematron-all.sh`, su nombre
-anterior), que apuntan a esta carpeta; así un `git pull`
-aquí actualiza las órdenes de inmediato. Si mueves la carpeta, vuelve a
-ejecutarlo. Un archivo u otro enlace con el mismo nombre no se toca
-(`--force` reemplaza otro enlace, nunca un archivo); `--uninstall` quita
-solo sus propios enlaces, y `--bin CARPETA` los pone en otro sitio.
+En lugar de instalar una versión publicada, crea enlaces simbólicos,
+`py-schematron.py` y `py-schematron-all.py` (y `py-schematron-all.sh`, su
+nombre anterior), en `~/bin` si existe o, si no, en `~/.local/bin`, que
+apuntan a esta carpeta; así un `git pull` aquí actualiza las órdenes de
+inmediato. Si mueves la carpeta, vuelve a ejecutarlo. No descarga nada ni
+crea un entorno de Python. Reemplaza las órdenes de una instalación normal
+(§2.1); otro enlace del mismo nombre no se toca salvo con `--force`, y un
+archivo nunca. `--link --uninstall` quita solo los enlaces a este clon, y
+`--bin CARPETA` los pone en otro sitio. La instalación normal (y por tanto
+los complementos de los editores, que la ejecutan) deja estos enlaces
+intactos.
 
-Las órdenes corren con el primer `python3` del PATH, que necesita saxonche
-y lxml. El instalador lo comprueba y, si faltan, muestra la orden que los
-instala (`python3 -m pip install --user saxonche lxml`). También sirve un
-entorno virtual, si su carpeta `bin/` va primero en el PATH.
+Las órdenes enlazadas corren con el primer `python3` del PATH, que
+necesita saxonche y lxml. El instalador lo comprueba y, si faltan, muestra
+la orden que los instala (`python3 -m pip install --user saxonche lxml`).
+También sirve un entorno virtual, si su carpeta `bin/` va primero en el
+PATH. (Hasta esta versión, un script aparte, `py-schematron-install.py`,
+hacía estos enlaces; `--link` lo sustituye y reconoce los enlaces que hizo.)
 
 ### 2.3 Pruebas
 
@@ -364,7 +370,7 @@ ejecuta las pruebas a la vez, cada archivo en un proceso propio, tantos a
 la vez como procesadores haya (`-j N` lo cambia; `-v` muestra cada
 archivo a medida que termina); `python3 -m unittest discover -s tests -v`
 las corre una tras otra. En los dos casos son las pruebas de
-`py-schematron.py`, `py-schematron-all.py` y `py-schematron-install.py`
+`py-schematron.py` y `py-schematron-all.py`
 (`tests/test_py_schematron.py`), con el Python que las corre, que
 necesita saxonche y lxml; no hace falta nada más.
 Escriben documentos y esquemas pequeños para cada caso en una carpeta
@@ -373,14 +379,17 @@ esta: reglas y mensajes, el *first-match shadowing*, los `let` de todos los
 niveles y `current()`, las reglas rotas y los códigos de salida, los
 documentos mal formados, las fuentes de las reglas (`-s`, `-r`,
 `<?xml-model?>`, `--as`), el caché, un esquema remoto servido por un pequeño
-servidor web local, con `--refresh`, el informe de texto y el instalador. La
+servidor web local, con `--refresh`, y el informe de texto. La
 pruebas del ODD necesitan las hojas de estilo de TEI en `odds/` y `common/`, y
 las de `py-schematron-all.py` necesitan jing; sin ellas se omiten. Las pruebas no leen tu propia `TEI_STYLESHEETS` ni la configuración de
 ODD2RNG.
 
 `tests/test_installers.py` prueba el instalador de §2.1 sin red ni pip:
 las carpetas de cada sistema, las órdenes que escribe, una actualización
-que conserva el caché, una orden que no creó él y la desinstalación.
+que conserva el caché, una orden que no creó él y la desinstalación; y
+`--link`: los enlaces y su eliminación, los enlaces de los nombres
+antiguos, un archivo que deja intacto, que la instalación normal respete
+los enlaces y que se niegue a funcionar fuera de un clon.
 
 Las pruebas usan documentos pequeños; los reales se comprueban con
 
