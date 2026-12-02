@@ -15,9 +15,15 @@ The main program was called `validate.py` until 1.11, `xmlvalidate.py`
 in 1.12, `py-xmlvalidate.py` from 1.13 to 1.21, and `py-schematron.py`
 since 2.0. Each entry uses the names of its time.
 
-## Unreleased
+## 2.9 — 2026-12-01
 
-- Releases are published on GitHub only; the Codeberg repository is no longer kept up to date.
+- Releases are published on GitHub only; the Codeberg repository is no
+  longer kept up to date. The installer downloads the program from GitHub
+  alone (it no longer falls back to Codeberg), `--about` names the GitHub
+  repositories, and `tools/release.py` no longer publishes on Codeberg.
+- The tests on Windows and macOS run only when the workflow is started by
+  hand; a push, a pull request and the weekly run test on Linux.
+- Spanish texts say «línea de comandos» for the command line.
 
 ## 2.8 — 2026-12-01
 

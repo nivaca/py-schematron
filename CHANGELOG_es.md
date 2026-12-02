@@ -16,9 +16,15 @@ El programa principal se llamó `validate.py` hasta la 1.11,
 `py-schematron.py` desde la 2.0. Cada entrada usa los nombres de su
 momento.
 
-## Sin publicar
+## 2.9 — 2026-12-01
 
-- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya no se mantiene al día.
+- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
+  no se mantiene al día. El instalador descarga el programa solo de GitHub
+  (ya no recurre a Codeberg), `--about` nombra los repositorios de GitHub y
+  `tools/release.py` ya no publica en Codeberg.
+- Las pruebas en Windows y macOS corren solo cuando el flujo se inicia a
+  mano; un push, un pull request y la prueba semanal usan solo Linux.
+- Los textos en español dicen «línea de comandos».
 
 ## 2.8 — 2026-12-01
 

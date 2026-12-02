@@ -14,7 +14,7 @@ py-xmlvalidate); a companion script, py-schematron-all.py, also
 checks the structure with RelaxNG, and an extension for Visual Studio
 Code shows the same results in the editor, underlined as you type.
 Nicolas Vaughan made it in 2026, for the editions of the SMTrad project.
-Here I explain how it was made, in ten stages.
+Here I explain how it was made, in eleven stages.
 
 It stands on four pieces of other people's work: Saxon, through saxonche
 (Saxon C), which evaluates the rules with XPath 3.1; lxml, which finds
@@ -395,6 +395,19 @@ such links alone (otherwise the plugins' setup would replace a
 developer's commands), and `--link` replaces the commands of a normal
 installation.
 
+11. GitHub only
+---------------
+
+Until 2.8 every release went to Codeberg and to GitHub, and the
+installer looked for the program on Codeberg when GitHub did not
+answer.  Since 2.9 the releases are published on GitHub only.  The
+installer downloads from GitHub alone, `--about` names the GitHub
+repositories, and `tools/release.py` no longer has a Codeberg step;
+the repository on Codeberg stays, but it is no longer kept up to date.
+At the same time the tests on Windows and macOS were left for the runs
+I start by hand; a push, a pull request and the weekly run test on Linux
+only.
+
 Testing
 -------
 
@@ -441,7 +454,7 @@ check took 2.6 seconds, nxml had the schema 0.7 seconds later and found
 no errors, and inside an `<rdg>` it offered the 123 elements the schema
 allows there.
 
-py-schematron.py and its tools have 88 tests (`python3 tools/test.py`,
+py-schematron.py and its tools have 92 tests (`python3 tools/test.py`,
 each file in a process of its own), which run it, py-schematron-all.py and the installer on small
 documents and schemas made for each case, in a temporary folder: rules
 and messages, shadowing, `let`s at every level and `current()`, broken

@@ -2,7 +2,7 @@
 
 *(English: [README.md](README.md))*
 
-**Versión 2.8** (`py-schematron.py --version`, `--about`)
+**Versión 2.9** (`py-schematron.py --version`, `--about`)
 
 Validador de la capa Schematron del proyecto SMTrad. Extrae las reglas ISO
 Schematron embebidas en el ODD (`smed-schema.xml`) y las ejecuta contra uno o
@@ -865,7 +865,8 @@ Decisiones que conviene no re-litigar sin releer la historia del proyecto:
 
 | Versión | Fecha | Cambios |
 |---|---|---|
-| **2.8** | 2026-12-01 | Los complementos de los editores instalan saxonche y lxml por sí mismos: llevan `installers/` y lo ejecutan cuando se les pide (VS Code: *Schematron: Install saxonche and lxml…*; Emacs: `M-x py-schematron-setup`), y sus copias del programa encuentran las hojas de TEI que descargó el instalador (`-o` busca también en su carpeta, al final). Un solo instalador en lugar de dos: `installers/install.sh --link` sustituye a `py-schematron-install.py`. El informe de texto concuerda en número con una sola infracción. Las versiones se firman y se depositan en Zenodo. 92 pruebas. La validación es la misma |
+| **2.9** | 2026-12-01 | Las versiones se publican solo en GitHub: el instalador descarga solo de GitHub, `--about` nombra los repositorios de GitHub y el repositorio de Codeberg ya no se mantiene al día. Las pruebas en Windows y macOS corren solo cuando el flujo se inicia a mano. La validación es la misma |
+| 2.8 | 2026-12-01 | Los complementos de los editores instalan saxonche y lxml por sí mismos: llevan `installers/` y lo ejecutan cuando se les pide (VS Code: *Schematron: Install saxonche and lxml…*; Emacs: `M-x py-schematron-setup`), y sus copias del programa encuentran las hojas de TEI que descargó el instalador (`-o` busca también en su carpeta, al final). Un solo instalador en lugar de dos: `installers/install.sh --link` sustituye a `py-schematron-install.py`. El informe de texto concuerda en número con una sola infracción. Las versiones se firman y se depositan en Zenodo. 92 pruebas. La validación es la misma |
 | 2.7 | 2026-11-21 | `docs/THIRD-PARTY.md` y `docs/THIRD-PARTY_es.md`: el software libre que usa el programa, y la licencia de cada uno, desde aquello con lo que corre (Python, saxonche, lxml, jing, las TEI Stylesheets) hasta las herramientas con que se desarrolla y se prueba. Las descripciones están al día con la 2.6. La validación es la misma |
 | 2.6 | 2026-11-19 | **`--jobs N`**: con varios documentos, validar N a la vez en procesos aparte, cada uno con su propio Saxon y las reglas ya leídas (`0`: uno por procesador); los resultados y el informe son los mismos, en el mismo orden. Sobre 32 ediciones, 0,28 s en lugar de 0,65 s con ocho. 56 pruebas. La validación es la misma |
 | 2.5 | 2026-11-19 | El código en Python se revisa con ruff en GitHub antes de las pruebas (`ruff.toml`: errores reales, no el estilo); las seis cosas que encontró, todas menores (lambdas con nombre, dos variables llamadas `l`), quedan corregidas. La validación es la misma |

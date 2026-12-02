@@ -1,4 +1,4 @@
-# py-schematron 2.8: descripción
+# py-schematron 2.9: descripción
 
 ## Análisis
 
@@ -24,7 +24,7 @@ Para que el programa responda rápido, lo que se extrae, se cosecha o se descarg
 
 Los archivos del proyecto son estos:
 
-- `py-schematron.py`: el validador (940 líneas).
+- `py-schematron.py`: el validador (1005 líneas).
 - `py-schematron-all.py`: las dos capas, RelaxNG y Schematron (238 líneas); `py-schematron-all.sh`, su nombre anterior, lo llama.
 - `installers/install.py --link`: enlaza los scripts de un clon en `~/bin`, para llamarlos por su nombre mientras se desarrolla.
 - `installers/`: los instaladores para Linux, macOS y Windows.
@@ -57,7 +57,7 @@ Cada complemento lleva su propia copia de py-schematron.py, y `tools/sync-plugin
 
 ## Validación
 
-py-schematron.py y sus herramientas tienen 88 pruebas (`python3 tools/test.py`, cada archivo en un proceso propio), que lo ejecutan, junto con py-schematron-all.py y el instalador, sobre documentos y esquemas pequeños hechos para cada caso, en una carpeta temporal: reglas y mensajes, *shadowing*, `let`s en cada nivel y `current()`, reglas rotas y códigos de salida, texto mal formado, las fuentes de las reglas (`-s`, `-r`, un ODD, `<?xml-model?>`, `--as`), el caché y una copia dañada en él, y un esquema remoto servido por un pequeño servidor web. Cada cambio se compara además antes y después sobre las ediciones y sobre el ejemplo de `docs/example/`; antes de cada versión, `tools/corpus-check.py` valida los 210 documentos de las ediciones con la versión anterior y con la nueva, compara los resultados y avisa de los que la nueva valida claramente más despacio. En GitHub, ruff revisa el código en Python y package-lint el paquete de Emacs antes de las pruebas. Las capturas de los README se rehacen con `tools/screenshots.py` y se revisan a ojo, y el zip de cada versión se prueba descomprimiéndolo y ejecutándolo. Una tarea del flujo de GitHub instala el programa de verdad en Linux, macOS y Windows y valida un documento con la orden instalada.
+py-schematron.py y sus herramientas tienen 92 pruebas (`python3 tools/test.py`, cada archivo en un proceso propio), que lo ejecutan, junto con py-schematron-all.py y el instalador, sobre documentos y esquemas pequeños hechos para cada caso, en una carpeta temporal: reglas y mensajes, *shadowing*, `let`s en cada nivel y `current()`, reglas rotas y códigos de salida, texto mal formado, las fuentes de las reglas (`-s`, `-r`, un ODD, `<?xml-model?>`, `--as`), el caché y una copia dañada en él, y un esquema remoto servido por un pequeño servidor web. Cada cambio se compara además antes y después sobre las ediciones y sobre el ejemplo de `docs/example/`; antes de cada versión, `tools/corpus-check.py` valida los 210 documentos de las ediciones con la versión anterior y con la nueva, compara los resultados y avisa de los que la nueva valida claramente más despacio. En GitHub, ruff revisa el código en Python y package-lint el paquete de Emacs antes de las pruebas. Las capturas de los README se rehacen con `tools/screenshots.py` y se revisan a ojo, y el zip de cada versión se prueba descomprimiéndolo y ejecutándolo. Una tarea del flujo de GitHub instala el programa de verdad y valida un documento con la orden instalada: en Linux con cada cambio, y en Windows y macOS cuando el flujo se inicia a mano.
 
 Las pruebas de los complementos están en sus repositorios. La extensión tiene 22 pruebas automáticas (`npm test`), que corren con el ejecutor de pruebas de Node. Comprueban cómo los informes de py-schematron.py y de jing se convierten en diagnósticos, las gravedades, dónde empiezan y terminan los subrayados y los mensajes de error; una de ellas ejecuta py-schematron.py de principio a fin. Otra prueba (`npm run test:integration`) ejecuta la extensión dentro de un VS Code real, sin pantalla y con un perfil propio: comprueba que los errores caigan en las líneas correctas y se vean subrayados, que se encuentre un elemento mal escrito, que se valide el texto sin guardar y que *Refresh Schema* recoja un esquema cambiado en un pequeño servidor web; a petición, ejecuta también la instalación de saxonche y lxml de verdad, en una carpeta personal temporal. Las pruebas de los dos complementos corren también en GitHub Actions con cada cambio, en Linux y en Windows. En Windows apareció que Flymake llama a la comprobación de un archivo fuera de `trusted-content`; desde la versión 0.10.1 el paquete la rechaza por sí mismo.
 
