@@ -26,7 +26,7 @@ Los archivos del proyecto son estos:
 
 - `py-schematron.py`: el validador (940 líneas).
 - `py-schematron-all.py`: las dos capas, RelaxNG y Schematron (238 líneas); `py-schematron-all.sh`, su nombre anterior, lo llama.
-- `installers/install.py --link`: enlaza los scripts de un clon en `~/bin`, para llamarlos por su nombre desde cualquier carpeta mientras se desarrolla (antes lo hacía un script aparte, `py-schematron-install.py`).
+- `installers/install.py --link`: enlaza los scripts de un clon en `~/bin`, para llamarlos por su nombre mientras se desarrolla.
 - `installers/`: los instaladores para Linux, macOS y Windows.
 - `tests/`: las pruebas (`test_py_schematron.py`).
 - `tools/sync-plugins.py`: copia py-schematron.py en los clones de la extensión y del paquete de Emacs, o comprueba si sus copias son iguales.
