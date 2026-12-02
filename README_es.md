@@ -10,7 +10,7 @@ más documentos TEI con Saxon (XPath 3.1), produciendo un informe completo —
 sin el tope de visualización de oXygen — con recuento por regla y, en modo
 detallado, número de línea y `xml:id` de cada infractor.
 
-- **La línea de órdenes** (`py-schematron.py`) ejecuta las reglas Schematron del
+- **La línea de comandos** (`py-schematron.py`) ejecuta las reglas Schematron del
   esquema de un documento (un ODD, un archivo ISO Schematron o un RelaxNG
   con las reglas embebidas), que encuentra por sí sola en el
   `<?xml-model?>` del documento. **`py-schematron-all.py`** añade la capa
@@ -648,7 +648,7 @@ fuente del depósito, el más nuevo de cada uno.
 - **Prefijos de namespace**: se leen de los `<ns>` del propio `.sch`
   (actualmente solo `tei:`). No hay nada que configurar a mano.
 - **Sin archivo de configuración**: todo el estado observable está en la
-  línea de órdenes y en los dos artefactos (ODD, `.sch`).
+  línea de comandos y en los dos artefactos (ODD, `.sch`).
 
 ## 5. Funcionamiento interno
 

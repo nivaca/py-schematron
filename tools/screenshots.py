@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Toma las capturas de los README: la línea de órdenes y la extensión de VS
+"""Toma las capturas de los README: la línea de comandos y la extensión de VS
 Code en funcionamiento (en colores oscuros y claros).
 
     python3 tools/screenshots.py [-o FOLDER] [--only cli,vscode]
@@ -17,7 +17,7 @@ puestos a propósito, y schema.rng, un RelaxNG pequeño con reglas de Schematron
 incrustadas), copiado a una carpeta temporal; no se lee ni se escribe ningún
 otro documento.
 
-* La línea de órdenes es una sesión real: py-schematron.py y py-schematron-all.sh
+* La línea de comandos es una sesión real: py-schematron.py y py-schematron-all.sh
   corren sobre el ejemplo, y su salida se dibuja como una terminal (los colores
   Breeze de Konsole, la fuente Hack) con Pillow.
 * VS Code corre en una pantalla X oculta propia (Xvfb), con un perfil
