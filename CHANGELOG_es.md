@@ -2,7 +2,6 @@
 
 Los cambios notables de py-schematron, que se llamó py-xmlvalidate hasta
 la 2.0. Las versiones publicadas, con sus archivos zip, están en
-[Codeberg](https://codeberg.org/nivaca/py-schematron/releases) y
 [GitHub](https://github.com/nivaca/py-schematron/releases).
 
 Este registro cubre solo el programa principal. Las etiquetas
@@ -16,6 +15,10 @@ El programa principal se llamó `validate.py` hasta la 1.11,
 `xmlvalidate.py` en la 1.12, `py-xmlvalidate.py` de la 1.13 a la 1.21, y
 `py-schematron.py` desde la 2.0. Cada entrada usa los nombres de su
 momento.
+
+## Sin publicar
+
+- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya no se mantiene al día.
 
 ## 2.8 — 2026-12-01
 

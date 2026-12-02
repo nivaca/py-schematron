@@ -18,14 +18,14 @@ detallado, número de línea y `xml:id` de cada infractor.
   la 2.1 era un script de shell, `py-schematron-all.sh`; ese nombre sigue
   funcionando). Véase [Uso](#3-uso).
 - **La extensión de VS Code**
-  ([py-schematron-vscode](https://codeberg.org/nivaca/py-schematron-vscode)) muestra los mismos resultados en
+  ([py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode)) muestra los mismos resultados en
   el editor, **mientras se escribe**: los errores subrayados en el texto,
   sus mensajes al pasar el puntero, todos ellos en el panel Problemas
   (Schematron, RelaxNG y buena formación), y el recuento en la barra de
   estado. Está en el [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=NicolasVaughan.validate-schematron) como *Schematron
   Validator (py-schematron)*. Véase
   [Extensión de VS Code](#32-extensión-de-vs-code).
-- **El paquete de Emacs** ([py-schematron.el](https://codeberg.org/nivaca/py-schematron.el), Emacs 31 o
+- **El paquete de Emacs** ([py-schematron.el](https://github.com/nivaca/py-schematron.el), Emacs 31 o
   posterior) hace lo mismo con Flycheck o Flymake: los problemas subrayados
   mientras se escribe, el mensaje del que está bajo el cursor, todos en la
   lista del comprobador, y el completado según el esquema del documento.
@@ -72,7 +72,7 @@ python3 tools/screenshots.py --python ~/.venvs/schematron/bin/python
 ```
 
 Las capturas de VS Code usan un clon de
-[py-schematron-vscode](https://codeberg.org/nivaca/py-schematron-vscode) junto a
+[py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode) junto a
 este repositorio (`--extension CARPETA` indica otro).
 
 ---
@@ -182,8 +182,8 @@ descomprímelo y, en la carpeta que crea, ejecuta
 2. En una carpeta propia, `~/.local/share/py-schematron` (Linux),
    `~/Library/Application Support/py-schematron` (macOS) o
    `%LOCALAPPDATA%\py-schematron` (Windows), pone:
-   - `program/`: la última versión de py-schematron, descargada de GitHub
-     (o de Codeberg, si GitHub no responde), con las dos hojas de estilo
+   - `program/`: la última versión de py-schematron, descargada de GitHub,
+     con las dos hojas de estilo
      de TEI que necesita `-o` (las reglas de un ODD), descargadas de
      [TEIC/Stylesheets](https://github.com/TEIC/Stylesheets);
    - `venv/`: un entorno de Python con saxonche y lxml, instalados con pip.
@@ -241,8 +241,8 @@ grandes. El instalador avisa si falta jing:
 
 #### Con los complementos de los editores
 
-La [extensión de VS Code](https://codeberg.org/nivaca/py-schematron-vscode)
-y el [paquete de Emacs](https://codeberg.org/nivaca/py-schematron.el)
+La [extensión de VS Code](https://github.com/nivaca/py-schematron-vscode)
+y el [paquete de Emacs](https://github.com/nivaca/py-schematron.el)
 traen su propia copia de py-schematron.py, pero necesitan un Python con
 saxonche y lxml. El entorno del instalador los tiene, y los complementos
 (la extensión de VS Code desde la 0.11 y el paquete de Emacs desde la 0.9)
@@ -277,13 +277,13 @@ TEI que el instalador descarga, para los esquemas ODD.
 | *command not found* tras instalar (Linux, macOS) | La carpeta de las órdenes no está en tu PATH: véase *Linux y macOS* más arriba |
 | `py-schematron` no se reconoce (Windows) | Cierra PowerShell y vuelve a abrirlo; el PATH se lee al arrancar |
 | *running scripts is disabled on this system* (Windows) | Usa la orden exactamente como arriba, con `-ExecutionPolicy ByPass` |
-| *the latest release could not be found* | No hay conexión con GitHub ni con Codeberg: descarga el zip de la versión desde otro lugar y usa `--from` |
+| *the latest release could not be found* | No hay conexión con GitHub: descarga el zip de la versión desde otro lugar y usa `--from` |
 | *the TEI stylesheets could not be downloaded* | Todo funciona salvo `-o`; vuelve a ejecutar el instalador más tarde, o usa `--stylesheets` (§2.2) |
 
 ### 2.2 Desde un clon (Linux, macOS)
 
 ```sh
-git clone https://codeberg.org/nivaca/py-schematron.git    # o https://github.com/nivaca/py-schematron.git
+git clone https://github.com/nivaca/py-schematron.git
 cd py-schematron
 ```
 
@@ -325,7 +325,7 @@ Si ya tienes las TEI Stylesheets (un clon de
 oXygen), `-o` puede usarlas en lugar de copias junto al script. Busca, en
 este orden, en `--stylesheets CARPETA`, la variable de entorno
 `TEI_STYLESHEETS`, el ajuste `stylesheets` del archivo de configuración de
-[ODD2RNG](https://codeberg.org/nivaca/ODD2RNG)
+[ODD2RNG](https://github.com/nivaca/ODD2RNG)
 (`~/.config/odd2rng/config.toml`), en `odds/` y `common/` junto al script
 y, por último, en las que descargó el instalador (en su carpeta `program/`,
 §2.1), que es como las encuentran las copias del script que llevan los
@@ -520,8 +520,7 @@ python3 py-schematron.py -s smed-schema.sch ed_lat.xml || echo "hay pendientes"
 ### 3.2 Extensión de VS Code
 
 La extensión para Visual Studio Code tiene su propio repositorio,
-[py-schematron-vscode](https://codeberg.org/nivaca/py-schematron-vscode) (también en
-[GitHub](https://github.com/nivaca/py-schematron-vscode)), y está en el
+[py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode), y está en el
 [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=NicolasVaughan.validate-schematron) como *Schematron Validator
 (py-schematron)*. Ejecuta su copia de `py-schematron.py --json`, y jing
 cuando el esquema es RelaxNG, y muestra los resultados como diagnósticos en
@@ -549,13 +548,12 @@ Luego ejecuta *Schematron: Install saxonche and lxml…*, que los instala con
 la copia del instalador de py-schematron que trae la extensión (§2.1); o
 indica en `schematron.pythonPath` un Python que los tenga. Ajustes, requisitos, cómo
 compilarla y otros detalles en su
-[README](https://codeberg.org/nivaca/py-schematron-vscode#schematron-validator-for-vs-code) (en inglés).
+[README](https://github.com/nivaca/py-schematron-vscode#schematron-validator-for-vs-code) (en inglés).
 
 ### 3.3 Paquete de Emacs
 
 El paquete de Emacs tiene su propio repositorio,
-[py-schematron.el](https://codeberg.org/nivaca/py-schematron.el) (también en
-[GitHub](https://github.com/nivaca/py-schematron.el)). Es un comprobador
+[py-schematron.el](https://github.com/nivaca/py-schematron.el). Es un comprobador
 de Flycheck y un backend de Flymake para Emacs 31 o posterior, y usa
 Flycheck cuando está instalado. Ejecuta su copia de `py-schematron.py
 --json` igual que la extensión de VS Code, con jing para los esquemas
@@ -571,13 +569,13 @@ comprobación nueva cancela la que sigue en marcha.
 
 ```elisp
 (use-package py-schematron
-  :straight (:host codeberg :repo "nivaca/py-schematron.el")
+  :straight (:host github :repo "nivaca/py-schematron.el")
   :hook (nxml-mode . py-schematron-mode))
 (setopt trusted-content '("~/ruta/a/tus/ediciones/"))
 ```
 
 o con package-vc, `(package-vc-install '(py-schematron :url
-"https://codeberg.org/nivaca/py-schematron.el"))`. Luego `M-x
+"https://github.com/nivaca/py-schematron.el"))`. Luego `M-x
 py-schematron-setup` instala saxonche y lxml con la copia del instalador de
 py-schematron que trae el paquete (§2.1). Flymake solo comprueba los archivos de
 `trusted-content`, y el paquete respeta esa regla también con Flycheck:
@@ -586,7 +584,7 @@ archivos y pedir URL. Hasta la versión 0.2.0 el paquete estaba en la
 carpeta `emacs/` de este repositorio; las recetas que apuntan aquí (con
 `:lisp-dir "emacs"` o `:files ("emacs/*.el")`) deben cambiarse por la de
 arriba. La configuración, las órdenes, trang y las pruebas están en su
-[README](https://codeberg.org/nivaca/py-schematron.el#py-schematron-for-emacs) (en inglés).
+[README](https://github.com/nivaca/py-schematron.el#py-schematron-for-emacs) (en inglés).
 
 ### 3.4 Las copias de py-schematron.py en los complementos
 
@@ -620,9 +618,8 @@ publica la versión de `py-schematron.py`, con las notas de su fila en el
 historial de versiones (§11) o las de `--notes ARCHIVO`. Comprueba que todo
 esté guardado en git y que la etiqueta sea nueva, corre las pruebas, hace el
 zip (`tools/bundle-zip.py`), etiqueta el commit, sube `main` y la etiqueta a
-GitHub y a Codeberg, crea la versión en ambos (con `gh`, y luego con la API
-de Codeberg mediante `tools/codeberg.py`), adjunta el zip y lo descarga de
-ambos para compararlo con el local. Un paso ya hecho se
+GitHub, crea allí la versión con `gh`, adjunta el zip y lo vuelve a
+descargar para compararlo con el local. Un paso ya hecho se
 salta, así que tras un fallo basta con volver a correrlo. Si
 `PY_SCHEMATRON_CORPUS` indica tus documentos, corre además la comprobación
 del corpus (§2.3) después de las pruebas, y se detiene si algún resultado

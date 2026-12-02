@@ -161,7 +161,7 @@ class TestBasics(Base):
         self.assertRegex(out.splitlines()[0], r"^py-schematron\.py \d+\.\d+$")
         self.assertIn("TEI Stylesheets para -o:", out)
         for expected in ("Nicolas Vaughan <nicolasvaughan@proton.me>", "GNU General Public License",
-                         "https://codeberg.org/nivaca/py-schematron", "Python:", "saxonche:", "lxml:",
+                         "https://github.com/nivaca/py-schematron", "Python:", "saxonche:", "lxml:",
                          str(self.script.resolve())):
             self.assertIn(expected, out)
 

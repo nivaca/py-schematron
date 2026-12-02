@@ -2,7 +2,6 @@
 
 All notable changes to py-schematron, which was named py-xmlvalidate
 until 2.0. The releases, with their zip files, are on
-[Codeberg](https://codeberg.org/nivaca/py-schematron/releases) and
 [GitHub](https://github.com/nivaca/py-schematron/releases).
 
 This changelog covers the main program only. The tags `vscode-v…` and
@@ -15,6 +14,10 @@ and [py-schematron.el](https://github.com/nivaca/py-schematron.el).
 The main program was called `validate.py` until 1.11, `xmlvalidate.py`
 in 1.12, `py-xmlvalidate.py` from 1.13 to 1.21, and `py-schematron.py`
 since 2.0. Each entry uses the names of its time.
+
+## Unreleased
+
+- Releases are published on GitHub only; the Codeberg repository is no longer kept up to date.
 
 ## 2.8 — 2026-12-01
 
