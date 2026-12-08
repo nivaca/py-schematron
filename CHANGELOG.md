@@ -15,6 +15,13 @@ The main program was called `validate.py` until 1.11, `xmlvalidate.py`
 in 1.12, `py-xmlvalidate.py` from 1.13 to 1.21, and `py-schematron.py`
 since 2.0. Each entry uses the names of its time.
 
+## Unreleased
+
+- The release script (`tools/release.py`) makes the tag with
+  nicolasvaughan@proton.me, the address of the signing key, as the
+  tagger's, so that GitHub shows the tag as verified; the commits keep
+  their own address.
+
 ## 2.9 — 2026-12-01
 
 - Releases are published on GitHub only; the Codeberg repository is no
