@@ -18,6 +18,12 @@ momento.
 
 ## Sin publicar
 
+- El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
+  (`py-schematron-VERSIÓN-source.zip`, hecho con `git archive`), con su
+  firma, un `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`.
+  `dist/` ya no guarda una copia: el ZIP de la versión, que se guarda allí,
+  tiene los mismos archivos. `tools/zenodo.py` sigue aceptando un depósito
+  con `.tar.gz`, como los borradores de antes.
 - El guion de publicación corre las pruebas ERT de py-schematron.el con el
   `tools/test.py` de ese paquete, cada prueba en un Emacs propio y todas a
   la vez, no una tras otra en un solo Emacs.

@@ -17,6 +17,12 @@ since 2.0. Each entry uses the names of its time.
 
 ## Unreleased
 
+- The Zenodo deposit holds the source of the tag as a `.zip`
+  (`py-schematron-VERSION-source.zip`, made by `git archive`), with its
+  signature, a signed `SHA256SUMS` and the public key; before, it was a
+  `.tar.gz`. `dist/` no longer keeps a copy of it: the ZIP of the release,
+  kept there, has the same files. `tools/zenodo.py` still takes a deposit
+  with a `.tar.gz`, as older drafts have.
 - The release script runs the ERT tests of py-schematron.el with that
   package's `tools/test.py`, each test in an Emacs of its own, all at
   once, instead of one after the other in a single Emacs.
