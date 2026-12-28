@@ -27,10 +27,9 @@ momento.
 - El guion de publicación corre las pruebas ERT de py-schematron.el con el
   `tools/test.py` de ese paquete, cada prueba en un Emacs propio y todas a
   la vez, no una tras otra en un solo Emacs.
-- El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nivaca@fastmail.com, la dirección principal de la clave de firma, como
-  la de quien etiqueta, para que GitHub la muestre como verificada; los
-  commits conservan la suya.
+- El guion de publicación (`tools/release.py`) pone la etiqueta con la
+  dirección de la clave de firma como la de quien etiqueta, para que GitHub
+  la muestre como verificada.
 
 ## 2.9 — 2026-12-01
 

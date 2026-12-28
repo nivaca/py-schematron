@@ -26,10 +26,8 @@ since 2.0. Each entry uses the names of its time.
 - The release script runs the ERT tests of py-schematron.el with that
   package's `tools/test.py`, each test in an Emacs of its own, all at
   once, instead of one after the other in a single Emacs.
-- The release script (`tools/release.py`) makes the tag with
-  nivaca@fastmail.com, the primary address of the signing key, as the
-  tagger's, so that GitHub shows the tag as verified; the commits keep
-  their own address.
+- The release script (`tools/release.py`) makes the tag with the address of
+  the signing key as the tagger's, so that GitHub shows the tag as verified.
 
 ## 2.9 — 2026-12-01
 

@@ -885,7 +885,7 @@ Decisions best not re-litigated without rereading the project's history:
 
 ## 12. License
 
-Copyright (C) 2026 Nicolas Vaughan
+Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software

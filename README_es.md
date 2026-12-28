@@ -900,7 +900,7 @@ Decisiones que conviene no re-litigar sin releer la historia del proyecto:
 
 ## 12. Licencia
 
-Copyright (C) 2026 Nicolas Vaughan
+Copyright (C) 2026 Nicolas Vaughan <nicolasvaughan@proton.me>
 
 Este programa es software libre: puede redistribuirlo y/o modificarlo según
 los términos de la Licencia Pública General de GNU publicada por la Free
