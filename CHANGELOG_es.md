@@ -16,7 +16,7 @@ El programa principal se llamó `validate.py` hasta la 1.11,
 `py-schematron.py` desde la 2.0. Cada entrada usa los nombres de su
 momento.
 
-## Sin publicar
+## 2.10 — 2026-12-29
 
 - Basta Python 3.14 o posterior (antes, 3.15), para los scripts, los
   instaladores y las herramientas. Con 3.14 los scripts escriben ellos
