@@ -80,9 +80,9 @@ class TestPlaces(unittest.TestCase):
             self.assertIn(install.MARK, text)
 
     def test_too_old_a_python(self):
-        with mock.patch.object(sys, "version_info", (3, 14, 0)), self.assertRaises(SystemExit) as e:
+        with mock.patch.object(sys, "version_info", (3, 13, 0)), self.assertRaises(SystemExit) as e:
             install.main([])
-        self.assertIn("needs Python 3.15", str(e.exception))
+        self.assertIn("needs Python 3.14", str(e.exception))
 
 
 @unittest.skipIf(sys.platform == "win32", "the commands are shell scripts here")
@@ -217,7 +217,7 @@ class TestLaunchers(unittest.TestCase):
         ps1 = (REPO / "installers" / "install.ps1").read_text()
         for text in (sh, ps1):
             self.assertIn("raw.githubusercontent.com/nivaca/py-schematron/main/installers/install.py", text)
-            self.assertIn("3, 15", text)
+            self.assertIn("3, 14", text)
         if sys.platform != "win32":
             self.assertEqual(subprocess.run(["sh", "-n", str(REPO / "installers" / "install.sh")]).returncode, 0)
 

@@ -17,8 +17,10 @@ since 2.0. Each entry uses the names of its time.
 
 ## Unreleased
 
-- The release script (`tools/release.py`) runs on Python 3.14 or later (it
-  asked for 3.15).
+- Python 3.14 or later is enough (it was 3.15), for the scripts, the
+  installers and the tools. With 3.14 the scripts write UTF-8 themselves,
+  whatever the encoding of the system (on Windows, Python does it by
+  default only since 3.15), so the editors read their messages right.
 - The Zenodo deposit holds the source of the tag as a `.zip`
   (`py-schematron-VERSION-source.zip`, made by `git archive`), with its
   signature, a signed `SHA256SUMS` and the public key; before, it was a

@@ -81,7 +81,7 @@ este repositorio (`--extension CARPETA` indica otro).
 
 | Componente | Versión | Papel |
 |---|---|---|
-| Python | ≥ 3.15 | intérprete |
+| Python | ≥ 3.14 | intérprete |
 | [saxonche](https://pypi.org/project/saxonche/) | ≥ 12 | motor XSLT 3.0 / XPath 3.1 (Saxon C) |
 | [lxml](https://pypi.org/project/lxml/) | ≥ 4.9 | resolución de números de línea |
 | `extract-isosch.xsl` + `common/functions.xsl` | TEI Stylesheets (rama `dev`) | extracción ODD → `.sch` (solo con `-o`) |
@@ -104,26 +104,26 @@ py-schematron se instala de dos maneras:
 
 #### Qué hace falta
 
-Solo **Python 3.15 o posterior**, y conexión a internet mientras se
+Solo **Python 3.14 o posterior**, y conexión a internet mientras se
 instala. El instalador no necesita permisos de administrador ni toca el
 Python del sistema: crea un entorno de Python propio.
 
 Para saber qué Python tienes, escribe en una terminal `python3 --version`
 (Linux, macOS) o, en PowerShell, `py --list` o `python --version`
-(Windows). Si es anterior a la 3.15, o no está:
+(Windows). Si es anterior a la 3.14, o no está:
 
 - **Linux:** instálalo con los paquetes del sistema: en Fedora,
-  `sudo dnf install python3.15`; en Debian y Ubuntu,
-  `sudo apt install python3.15 python3.15-venv` (si tu versión aún no lo
+  `sudo dnf install python3.14`; en Debian y Ubuntu,
+  `sudo apt install python3.14 python3.14-venv` (si tu versión aún no lo
   trae, el [PPA deadsnakes](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa)
-  sí). En Debian y Ubuntu hace falta también `python3.15-venv`.
+  sí). En Debian y Ubuntu hace falta también `python3.14-venv`.
 - **macOS:** descarga el instalador de
   [python.org](https://www.python.org/downloads/macos/) y ábrelo, o usa
-  Homebrew: `brew install python@3.15`.
+  Homebrew: `brew install python@3.14`.
 - **Windows:** descarga el instalador de
   [python.org](https://www.python.org/downloads/windows/) y ejecútalo
   (instala también el lanzador `py`, que es lo que busca el instalador), o
-  escribe en PowerShell `winget install Python.Python.3.15`.
+  escribe en PowerShell `winget install Python.Python.3.14`.
 
 #### Linux y macOS
 
@@ -178,7 +178,7 @@ descomprímelo y, en la carpeta que crea, ejecuta
 
 #### Qué hace el instalador
 
-1. Busca Python 3.15 o posterior y, si no lo hay, dice dónde conseguirlo.
+1. Busca Python 3.14 o posterior y, si no lo hay, dice dónde conseguirlo.
 2. En una carpeta propia, `~/.local/share/py-schematron` (Linux),
    `~/Library/Application Support/py-schematron` (macOS) o
    `%LOCALAPPDATA%\py-schematron` (Windows), pone:
@@ -272,8 +272,8 @@ TEI que el instalador descarga, para los esquemas ODD.
 
 | Lo que ves | Qué hacer |
 |---|---|
-| *needs Python 3.15 or later, and none was found* | Instálalo (véase *Qué hace falta*), abre una terminal nueva y vuelve a ejecutar el instalador |
-| *a Python environment could not be made* (Debian, Ubuntu) | `sudo apt install python3.15-venv`, y vuelve a ejecutarlo |
+| *needs Python 3.14 or later, and none was found* | Instálalo (véase *Qué hace falta*), abre una terminal nueva y vuelve a ejecutar el instalador |
+| *a Python environment could not be made* (Debian, Ubuntu) | `sudo apt install python3.14-venv`, y vuelve a ejecutarlo |
 | *command not found* tras instalar (Linux, macOS) | La carpeta de las órdenes no está en tu PATH: véase *Linux y macOS* más arriba |
 | `py-schematron` no se reconoce (Windows) | Cierra PowerShell y vuelve a abrirlo; el PATH se lee al arrancar |
 | *running scripts is disabled on this system* (Windows) | Usa la orden exactamente como arriba, con `-ExecutionPolicy ByPass` |

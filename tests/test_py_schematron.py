@@ -191,6 +191,19 @@ class TestBasics(Base):
         self.assertIn("1 infracción ", out)
         self.assertRegex(out, r"l\.\s+3\s+\[pb\]\s+p is b")
 
+    @unittest.skipIf(sys.version_info >= (3, 15), "Python itself writes UTF-8 since 3.15")
+    def test_output_is_utf8_whatever_the_system_encoding(self):
+        # como en Windows, donde la salida sería cp1252, que no tiene letras griegas
+        env = {**self.env, "PYTHONUTF8": "0", "PYTHONIOENCODING": "cp1252"}
+        s = self.write("s.sch", sch('<pattern><rule context="tei:p"><assert test="false()">λόγος, señal</assert></rule></pattern>'))
+        d = self.write("d.xml", tei("<p>a</p>"))
+        for options in ([], ["--json"]):
+            p = subprocess.run([sys.executable, str(self.script), *options, "-v", "-s", str(s), str(d)],
+                               capture_output=True, cwd=self.dir, env=env, timeout=120)
+            self.assertEqual(p.returncode, 1, p.stderr)
+            self.assertIn("λόγος, señal", p.stdout.decode("utf-8"))
+            p.stderr.decode("utf-8")
+
 
 # ------------------------------------------------------------------- rules
 

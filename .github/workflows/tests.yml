@@ -24,7 +24,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.15"
+          python-version: "3.14"
 
       - name: Install saxonche, lxml and jing
         run: |
@@ -64,7 +64,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.15"
+          python-version: "3.14"
 
       - name: A document with one violation, and its rules
         shell: bash

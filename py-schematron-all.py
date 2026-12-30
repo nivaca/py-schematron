@@ -41,10 +41,17 @@ nombre sigue funcionando, y llama a este.
 
 import sys
 
-if sys.version_info < (3, 15):
-    print(f"py-schematron-all.py necesita Python 3.15 o posterior; este es Python "
+if sys.version_info < (3, 14):
+    print(f"py-schematron-all.py necesita Python 3.14 o posterior; este es Python "
           f"{sys.version.split()[0]}.", file=sys.stderr)
     sys.exit(4)
+
+# Hasta la 3.14 Python escribe en la codificación del sistema (cp1252 en Windows),
+# y los complementos leen UTF-8, que desde la 3.15 es lo normal
+if sys.version_info < (3, 15):
+    for _salida in (sys.stdout, sys.stderr):
+        if hasattr(_salida, "reconfigure"):
+            _salida.reconfigure(encoding="utf-8", errors=_salida.errors)
 
 import importlib.util  # noqa: E402
 import os  # noqa: E402

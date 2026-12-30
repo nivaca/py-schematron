@@ -18,8 +18,11 @@ momento.
 
 ## Sin publicar
 
-- El script de publicación (`tools/release.py`) corre con Python 3.14 o
-  posterior (antes pedía 3.15).
+- Basta Python 3.14 o posterior (antes, 3.15), para los scripts, los
+  instaladores y las herramientas. Con 3.14 los scripts escriben ellos
+  mismos en UTF-8, sea cual sea la codificación del sistema (en Windows,
+  Python solo lo hace de por sí desde la 3.15), y los editores leen bien
+  sus mensajes.
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`py-schematron-VERSIÓN-source.zip`, hecho con `git archive`), con su
   firma, un `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`.

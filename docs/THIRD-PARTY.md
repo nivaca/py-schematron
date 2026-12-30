@@ -13,7 +13,7 @@ What the program runs with
 
 | Software | What it is used for | Licence |
 |---|---|---|
-| [Python](https://www.python.org/) 3.15 or later, with its standard library | The language of every script | Python Software Foundation License (PSF-2.0) |
+| [Python](https://www.python.org/) 3.14 or later, with its standard library | The language of every script | Python Software Foundation License (PSF-2.0) |
 | [saxonche](https://pypi.org/project/saxonche/) (SaxonC-HE, by Saxonica) | Evaluates the Schematron rules with XPath 3.1, and runs the TEI stylesheet that extracts the rules of an ODD | Mozilla Public License 2.0 (MPL-2.0) |
 | [lxml](https://lxml.de/) | Reads the documents and schemas, finds the line and the `xml:id` of each offence, and is the RelaxNG fallback of py-schematron-all when jing is missing | BSD-3-Clause |
 | [libxml2](https://gitlab.gnome.org/GNOME/libxml2) and [libxslt](https://gitlab.gnome.org/GNOME/libxslt) | The C libraries under lxml (included in its wheels) | MIT |
