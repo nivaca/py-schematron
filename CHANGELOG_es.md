@@ -18,6 +18,8 @@ momento.
 
 ## Sin publicar
 
+- El script de publicación (`tools/release.py`) corre con Python 3.14 o
+  posterior (antes pedía 3.15).
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`py-schematron-VERSIÓN-source.zip`, hecho con `git archive`), con su
   firma, un `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`.
