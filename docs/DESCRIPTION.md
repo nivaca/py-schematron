@@ -14,7 +14,7 @@ py-xmlvalidate); a companion script, py-schematron-all.py, also
 checks the structure with RelaxNG, and an extension for Visual Studio
 Code shows the same results in the editor, underlined as you type.
 Nicolas Vaughan made it in 2026, for the editions of the SMTrad project.
-Here I explain how it was made, in eleven stages.
+Here I explain how it was made, in twelve stages.
 
 It stands on four pieces of other people's work: Saxon, through saxonche
 (Saxon C), which evaluates the rules with XPath 3.1; lxml, which finds
@@ -408,6 +408,19 @@ At the same time the tests on Windows and macOS were left for the runs
 I start by hand; a push, a pull request and the weekly run test on Linux
 only.
 
+12. Python 3.14 is enough
+-------------------------
+
+In November I had raised the minimum to Python 3.15.  My other projects
+ask for 3.14, and nothing in the validation needs more, so 2.10 went back
+to it.  One thing had to be added.  From 3.15 on Python writes UTF-8 by
+default on every system; before, on Windows, it writes in the code page
+of the system, which has no Greek letters, and both plugins read the
+reports as UTF-8.  With 3.14 a rule with a Greek word in its message
+would have stopped the program.  Now the scripts and the installer set
+their output to UTF-8 themselves, and a test imitates the Windows code
+page to check it.
+
 Testing
 -------
 
@@ -454,7 +467,7 @@ check took 2.6 seconds, nxml had the schema 0.7 seconds later and found
 no errors, and inside an `<rdg>` it offered the 123 elements the schema
 allows there.
 
-py-schematron.py and its tools have 92 tests (`python3 tools/test.py`,
+py-schematron.py and its tools have 98 tests (`python3 tools/test.py`,
 each file in a process of its own), which run it, py-schematron-all.py and the installer on small
 documents and schemas made for each case, in a temporary folder: rules
 and messages, shadowing, `let`s at every level and `current()`, broken
