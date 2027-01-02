@@ -16,6 +16,12 @@ El programa principal se llamó `validate.py` hasta la 1.11,
 `py-schematron.py` desde la 2.0. Cada entrada usa los nombres de su
 momento.
 
+## 2.11 — 2027-01-01
+
+- La documentación, revisada en español y en inglés: redacción más llana, y
+  comillas “ ” en español.
+- El README en español trata de usted a quien lo lee.
+
 ## 2.10 — 2026-12-29
 
 - Basta Python 3.14 o posterior (antes, 3.15), para los scripts, los
@@ -44,7 +50,7 @@ momento.
   `tools/release.py` ya no publica en Codeberg.
 - Las pruebas en Windows y macOS corren solo cuando el flujo se inicia a
   mano; un push, un pull request y la prueba semanal usan solo Linux.
-- Los textos en español dicen «línea de comandos».
+- Los textos en español dicen “línea de comandos”.
 
 ## 2.8 — 2026-12-01
 
@@ -72,8 +78,8 @@ momento.
   instalador las descarga. Una prueba más.
 
 - El informe de texto concuerda en número cuando hay una sola
-  infracción: «1 infracción» (decía «1 infracciones») y «detalle
-  (primera)» (decía «primeras 1»).
+  infracción: “1 infracción” (decía “1 infracciones”) y “detalle
+  (primera)” (decía “primeras 1”).
 
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el

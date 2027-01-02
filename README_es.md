@@ -2,7 +2,7 @@
 
 *(English: [README.md](README.md))*
 
-**Versión 2.10** (`py-schematron.py --version`, `--about`)
+**Versión 2.11** (`py-schematron.py --version`, `--about`)
 
 Validador de la capa Schematron del proyecto SMTrad. Extrae las reglas ISO
 Schematron embebidas en el ODD (`smed-schema.xml`) y las ejecuta contra uno o
@@ -10,26 +10,28 @@ más documentos TEI con Saxon (XPath 3.1), produciendo un informe completo —
 sin el tope de visualización de oXygen — con recuento por regla y, en modo
 detallado, número de línea y `xml:id` de cada infractor.
 
-- **La línea de comandos** (`py-schematron.py`) ejecuta las reglas Schematron del
-  esquema de un documento (un ODD, un archivo ISO Schematron o un RelaxNG
-  con las reglas embebidas), que encuentra por sí sola en el
+- **La línea de comandos** (`py-schematron.py`) ejecuta las reglas
+  Schematron del esquema de un documento (un ODD, un archivo ISO Schematron
+  o un RelaxNG con las reglas embebidas), que encuentra por sí sola en el
   `<?xml-model?>` del documento. **`py-schematron-all.py`** añade la capa
   estructural, RelaxNG con jing, y da un solo veredicto para las dos (hasta
   la 2.1 era un script de shell, `py-schematron-all.sh`; ese nombre sigue
   funcionando). Véase [Uso](#3-uso).
 - **La extensión de VS Code**
-  ([py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode)) muestra los mismos resultados en
-  el editor, **mientras se escribe**: los errores subrayados en el texto,
-  sus mensajes al pasar el puntero, todos ellos en el panel Problemas
-  (Schematron, RelaxNG y buena formación), y el recuento en la barra de
-  estado. Está en el [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=NicolasVaughan.validate-schematron) como *Schematron
-  Validator (py-schematron)*. Véase
-  [Extensión de VS Code](#32-extensión-de-vs-code).
-- **El paquete de Emacs** ([py-schematron.el](https://github.com/nivaca/py-schematron.el), Emacs 31 o
-  posterior) hace lo mismo con Flycheck o Flymake: los problemas subrayados
-  mientras se escribe, el mensaje del que está bajo el cursor, todos en la
-  lista del comprobador, y el completado según el esquema del documento.
-  Véase [Paquete de Emacs](#33-paquete-de-emacs).
+  ([py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode))
+  muestra los mismos resultados en el editor, **mientras se escribe**: los
+  errores subrayados en el texto, sus mensajes al pasar el puntero, todos
+  ellos en el panel Problemas (Schematron, RelaxNG y buena formación), y el
+  recuento en la barra de estado. Está en el [Visual Studio
+  Marketplace](https://marketplace.visualstudio.com/items?itemName=NicolasVaughan.validate-schematron)
+  como *Schematron Validator (py-schematron)*. Véase [Extensión de VS
+  Code](#32-extensión-de-vs-code).
+- **El paquete de Emacs**
+  ([py-schematron.el](https://github.com/nivaca/py-schematron.el), Emacs 31
+  o posterior) hace lo mismo con Flycheck o Flymake: los problemas
+  subrayados mientras se escribe, el mensaje del que está bajo el cursor,
+  todos en la lista del comprobador, y el completado según el esquema del
+  documento. Véase [Paquete de Emacs](#33-paquete-de-emacs).
 
 Los dos complementos tienen repositorio propio; cada uno lleva una copia de
 `py-schematron.py`, que se mantiene igual a la de este (§3.4).
@@ -38,11 +40,12 @@ Cómo se hizo se cuenta en [`docs/DESCRIPCIÓN_es.md`](docs/DESCRIPCIÓN_es.md).
 
 **Por qué existe.** oXygen presenta tres modos de fallo silencioso
 documentados en la historia de este proyecto: el tope de *validation
-highlights* (por defecto 100; los errores excedentes se descartan sin aviso),
-el *first-match shadowing* entre reglas con contexto idéntico, y las reglas
-estructuralmente vacías que invalidan el esquema entero. Este script elimina
-el primero por diseño (lista todo, o avisa exactamente cuántos quedan fuera),
-y hace visibles los otros dos al dar siempre un recuento total verificable.
+highlights* (por omisión 100; los errores excedentes se descartan sin
+aviso), el *first-match shadowing* entre reglas con contexto idéntico, y las
+reglas estructuralmente vacías que invalidan el esquema entero. Este script
+elimina el primero por diseño (lista todo, o avisa exactamente cuántos
+quedan fuera), y hace visibles los otros dos al dar siempre un recuento
+total verificable.
 
 ## Capturas de pantalla
 
@@ -64,8 +67,8 @@ y en un tema claro:
 ![La extensión de VS Code, tema claro](docs/img/vscode_light.png)
 
 Las capturas las hace [`tools/screenshots.py`](tools/screenshots.py), sin
-mostrar nada en pantalla y sin tocar tu configuración; su docstring indica
-lo que necesita:
+mostrar nada en pantalla y sin tocar la configuración propia; su docstring
+indica lo que necesita:
 
 ```sh
 python3 tools/screenshots.py --python ~/.venvs/schematron/bin/python
@@ -95,8 +98,8 @@ y los `<let>` de las reglas se evalúan de forma idéntica en ambos entornos.
 py-schematron se instala de dos maneras:
 
 - **Con el instalador** (§2.1), en Linux, macOS o Windows: una sola orden
-  descarga la última versión y prepara todo lo que necesita, en tus
-  propias carpetas. Es la manera de usarlo.
+  descarga la última versión y prepara todo lo que necesita, en las carpetas
+  del usuario. Es la manera de usarlo.
 - **Desde un clon** del repositorio (§2.2), en Linux o macOS: para trabajar
   en el propio py-schematron o seguir su desarrollo.
 
@@ -108,27 +111,28 @@ Solo **Python 3.14 o posterior**, y conexión a internet mientras se
 instala. El instalador no necesita permisos de administrador ni toca el
 Python del sistema: crea un entorno de Python propio.
 
-Para saber qué Python tienes, escribe en una terminal `python3 --version`
-(Linux, macOS) o, en PowerShell, `py --list` o `python --version`
-(Windows). Si es anterior a la 3.14, o no está:
+Para saber qué Python hay instalado, escriba en una terminal
+`python3 --version` (Linux, macOS) o, en PowerShell, `py --list` o
+`python --version` (Windows). Si es anterior a la 3.14, o no está:
 
-- **Linux:** instálalo con los paquetes del sistema: en Fedora,
+- **Linux:** instálelo con los paquetes del sistema: en Fedora,
   `sudo dnf install python3.14`; en Debian y Ubuntu,
-  `sudo apt install python3.14 python3.14-venv` (si tu versión aún no lo
-  trae, el [PPA deadsnakes](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa)
-  sí). En Debian y Ubuntu hace falta también `python3.14-venv`.
-- **macOS:** descarga el instalador de
-  [python.org](https://www.python.org/downloads/macos/) y ábrelo, o usa
+  `sudo apt install python3.14 python3.14-venv` (si su versión aún no lo
+  trae, el [PPA
+  deadsnakes](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) sí). En
+  Debian y Ubuntu hace falta también `python3.14-venv`.
+- **macOS:** descargue el instalador de
+  [python.org](https://www.python.org/downloads/macos/) y ábralo, o use
   Homebrew: `brew install python@3.14`.
-- **Windows:** descarga el instalador de
-  [python.org](https://www.python.org/downloads/windows/) y ejecútalo
+- **Windows:** descargue el instalador de
+  [python.org](https://www.python.org/downloads/windows/) y ejecútelo
   (instala también el lanzador `py`, que es lo que busca el instalador), o
-  escribe en PowerShell `winget install Python.Python.3.14`.
+  escriba en PowerShell `winget install Python.Python.3.14`.
 
 #### Linux y macOS
 
-Abre una terminal (en macOS: Aplicaciones › Utilidades › Terminal) y
-escribe:
+Abra una terminal (en macOS: Aplicaciones › Utilidades › Terminal) y
+escriba:
 
 ```sh
 curl -LsSf https://raw.githubusercontent.com/nivaca/py-schematron/main/installers/install.sh | sh
@@ -142,23 +146,22 @@ py-schematron.py documento.xml
 py-schematron-all.py documento.xml
 ```
 
-Las órdenes van a `~/bin` si esa carpeta existe y, si no, a
-`~/.local/bin`. Si el instalador avisa de que la carpeta no está en tu PATH
-(y la terminal responde *command not found*), añádela: en macOS, cuya
-terminal usa zsh, agrega la línea `export PATH="$HOME/.local/bin:$PATH"` a
-`~/.zshrc`; en Linux, a `~/.profile` o `~/.bashrc`. Luego abre una
-terminal nueva.
+Las órdenes van a `~/bin` si esa carpeta existe y, si no, a `~/.local/bin`.
+Si el instalador avisa de que la carpeta no está en el PATH (y la terminal
+responde *command not found*), añádala: en macOS, cuya terminal usa zsh,
+agregue la línea `export PATH="$HOME/.local/bin:$PATH"` a `~/.zshrc`; en
+Linux, a `~/.profile` o `~/.bashrc`. Luego abra una terminal nueva.
 
 #### Windows
 
-Abre PowerShell (menú Inicio › escribe *PowerShell*) y escribe:
+Abra PowerShell (menú Inicio › escriba *PowerShell*) y escriba:
 
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/nivaca/py-schematron/main/installers/install.ps1 | iex"
 ```
 
-El instalador añade la carpeta de sus órdenes a tu PATH. **Cierra
-PowerShell y vuelve a abrirlo**, para que lea el PATH nuevo; después:
+El instalador añade la carpeta de sus órdenes al PATH. **Cierre PowerShell y
+vuelva a abrirlo**, para que lea el PATH nuevo; después:
 
 ```powershell
 py-schematron --about
@@ -170,11 +173,10 @@ En Windows las órdenes son `py-schematron` y `py-schematron-all`, sin
 encuentra y, si no, lxml; véase *jing* más abajo.
 
 `-ExecutionPolicy ByPass` deja correr esa sola orden sin cambiar la
-configuración del sistema. Si la política de tu institución prohíbe del
-todo los scripts, descarga `py-schematron-v.X.Y.zip` de las
-[versiones publicadas](https://github.com/nivaca/py-schematron/releases),
-descomprímelo y, en la carpeta que crea, ejecuta
-`py installers\install.py --from .`.
+configuración del sistema. Si la política de su institución prohíbe del todo
+los scripts, descargue `py-schematron-v.X.Y.zip` de las [versiones
+publicadas](https://github.com/nivaca/py-schematron/releases), descomprímalo
+y, en la carpeta que crea, ejecute `py installers\install.py --from .`.
 
 #### Qué hace el instalador
 
@@ -183,15 +185,15 @@ descomprímelo y, en la carpeta que crea, ejecuta
    `~/Library/Application Support/py-schematron` (macOS) o
    `%LOCALAPPDATA%\py-schematron` (Windows), pone:
    - `program/`: la última versión de py-schematron, descargada de GitHub,
-     con las dos hojas de estilo
-     de TEI que necesita `-o` (las reglas de un ODD), descargadas de
+     con las dos hojas de estilo de TEI que necesita `-o` (las reglas de un
+     ODD), descargadas de
      [TEIC/Stylesheets](https://github.com/TEIC/Stylesheets);
    - `venv/`: un entorno de Python con saxonche y lxml, instalados con pip.
 3. Crea las órdenes, que ejecutan el programa con ese entorno:
-   `py-schematron.py` y `py-schematron-all.py` (y `py-schematron-all.sh`,
-   su nombre anterior) en `~/bin` o `~/.local/bin` (Linux, macOS), o
-   `py-schematron` y `py-schematron-all` en la carpeta `bin\` de su
-   carpeta, que añade a tu PATH (Windows).
+   `py-schematron.py` y `py-schematron-all.py` (y `py-schematron-all.sh`, su
+   nombre anterior) en `~/bin` o `~/.local/bin` (Linux, macOS), o
+   `py-schematron` y `py-schematron-all` en la carpeta `bin\` de su carpeta,
+   que añade al PATH (Windows).
 
 Una orden del mismo nombre que no creó el instalador, como un enlace a un
 clon hecho con `--link` (§2.2), se deja intacta; el instalador lo dice, y
@@ -199,17 +201,17 @@ clon hecho con `--link` (§2.2), se deja intacta; el instalador lo dice, y
 
 #### Actualizar, opciones, desinstalar
 
-Para actualizar a la última versión, vuelve a ejecutar la misma orden; los
-esquemas ya descargados se conservan. Para pasarle opciones, ponlas después
-de `sh -s --` (Linux, macOS), así:
+Para actualizar a la última versión, vuelva a ejecutar la misma orden; los
+esquemas ya descargados se conservan. Para pasarle opciones, póngalas
+después de `sh -s --` (Linux, macOS), así:
 
 ```sh
 curl -LsSf https://raw.githubusercontent.com/nivaca/py-schematron/main/installers/install.sh | sh -s -- --uninstall
 ```
 
-o, en Windows, descarga `installers\install.ps1` y ejecuta
+o, en Windows, descargue `installers\install.ps1` y ejecute
 `powershell -ExecutionPolicy ByPass -File install.ps1 --uninstall`. Con una
-copia del repositorio, ejecuta directamente `sh installers/install.sh` o
+copia del repositorio, ejecute directamente `sh installers/install.sh` o
 `installers\install.ps1`. Las opciones son:
 
 | Opción | Efecto |
@@ -232,12 +234,12 @@ grandes. El instalador avisa si falta jing:
   (Debian, Ubuntu).
 - **macOS:** `brew install jing-trang`.
 - **Windows:** jing necesita Java
-  (`winget install EclipseAdoptium.Temurin.21.JRE`) y `jing.jar`, que
-  está en el zip de una
-  [versión de jing-trang](https://github.com/relaxng/jing-trang/releases);
-  luego pon en la variable `JING_JAR` la ruta de ese `jing.jar` (en
-  *Configuración › Sistema › Acerca de › Configuración avanzada del sistema
-  › Variables de entorno*), y `py-schematron-all` lo ejecuta con Java.
+  (`winget install EclipseAdoptium.Temurin.21.JRE`) y `jing.jar`, que está
+  en el zip de una [versión de
+  jing-trang](https://github.com/relaxng/jing-trang/releases); luego ponga
+  en la variable `JING_JAR` la ruta de ese `jing.jar` (en *Configuración ›
+  Sistema › Acerca de › Configuración avanzada del sistema › Variables de
+  entorno*), y `py-schematron-all` lo ejecuta con Java.
 
 #### Con los complementos de los editores
 
@@ -270,15 +272,15 @@ TEI que el instalador descarga, para los esquemas ODD.
 
 #### Si algo sale mal
 
-| Lo que ves | Qué hacer |
+| Lo que se ve | Qué hacer |
 |---|---|
-| *needs Python 3.14 or later, and none was found* | Instálalo (véase *Qué hace falta*), abre una terminal nueva y vuelve a ejecutar el instalador |
-| *a Python environment could not be made* (Debian, Ubuntu) | `sudo apt install python3.14-venv`, y vuelve a ejecutarlo |
-| *command not found* tras instalar (Linux, macOS) | La carpeta de las órdenes no está en tu PATH: véase *Linux y macOS* más arriba |
-| `py-schematron` no se reconoce (Windows) | Cierra PowerShell y vuelve a abrirlo; el PATH se lee al arrancar |
-| *running scripts is disabled on this system* (Windows) | Usa la orden exactamente como arriba, con `-ExecutionPolicy ByPass` |
-| *the latest release could not be found* | No hay conexión con GitHub: descarga el zip de la versión desde otro lugar y usa `--from` |
-| *the TEI stylesheets could not be downloaded* | Todo funciona salvo `-o`; vuelve a ejecutar el instalador más tarde, o usa `--stylesheets` (§2.2) |
+| *needs Python 3.14 or later, and none was found* | Instálelo (véase *Qué hace falta*), abra una terminal nueva y vuelva a ejecutar el instalador |
+| *a Python environment could not be made* (Debian, Ubuntu) | `sudo apt install python3.14-venv`, y vuelva a ejecutarlo |
+| *command not found* tras instalar (Linux, macOS) | La carpeta de las órdenes no está en el PATH: véase *Linux y macOS* más arriba |
+| `py-schematron` no se reconoce (Windows) | Cierre PowerShell y vuelva a abrirlo; el PATH se lee al arrancar |
+| *running scripts is disabled on this system* (Windows) | Use la orden exactamente como arriba, con `-ExecutionPolicy ByPass` |
+| *the latest release could not be found* | No hay conexión con GitHub: descargue el zip de la versión desde otro lugar y use `--from` |
+| *the TEI stylesheets could not be downloaded* | Todo funciona salvo `-o`; vuelva a ejecutar el instalador más tarde, o use `--stylesheets` (§2.2) |
 
 ### 2.2 Desde un clon (Linux, macOS)
 
@@ -292,7 +294,7 @@ cd py-schematron
 pip install saxonche lxml
 
 # 2. Hojas de estilo TEI (solo necesarias para la extracción con -o), si
-#    no tienes un clon de TEIC/Stylesheets (véase abajo). Debe respetarse la
+#    no hay un clon de TEIC/Stylesheets (véase abajo). Debe respetarse la
 #    estructura de carpetas, porque extract-isosch.xsl importa
 #    ../common/functions.xsl:
 mkdir -p odds common
@@ -317,17 +319,17 @@ py-schematron/
 ```
 
 Las rutas a `odds/` y `common/` se resuelven relativas al script
-(`Path(__file__).parent`), no al directorio de trabajo: puedes invocarlo
+(`Path(__file__).parent`), no al directorio de trabajo: se puede invocar
 desde cualquier sitio.
 
-Si ya tienes las TEI Stylesheets (un clon de
+Si ya están las TEI Stylesheets (un clon de
 [TEIC/Stylesheets](https://github.com/TEIC/Stylesheets), o la copia de
 oXygen), `-o` puede usarlas en lugar de copias junto al script. Busca, en
 este orden, en `--stylesheets CARPETA`, la variable de entorno
 `TEI_STYLESHEETS`, el ajuste `stylesheets` del archivo de configuración de
 [ODD2RNG](https://github.com/nivaca/ODD2RNG)
-(`~/.config/odd2rng/config.toml`), en `odds/` y `common/` junto al script
-y, por último, en las que descargó el instalador (en su carpeta `program/`,
+(`~/.config/odd2rng/config.toml`), en `odds/` y `common/` junto al script y,
+por último, en las que descargó el instalador (en su carpeta `program/`,
 §2.1), que es como las encuentran las copias del script que llevan los
 complementos. `py-schematron.py --about` dice qué carpeta usa.
 
@@ -345,11 +347,11 @@ En lugar de instalar una versión publicada, crea enlaces simbólicos,
 `py-schematron.py` y `py-schematron-all.py` (y `py-schematron-all.sh`, su
 nombre anterior), en `~/bin` si existe o, si no, en `~/.local/bin`, que
 apuntan a esta carpeta; así un `git pull` aquí actualiza las órdenes de
-inmediato. Si mueves la carpeta, vuelve a ejecutarlo. No descarga nada ni
-crea un entorno de Python. Reemplaza las órdenes de una instalación normal
-(§2.1); otro enlace del mismo nombre no se toca salvo con `--force`, y un
-archivo nunca. `--link --uninstall` quita solo los enlaces a este clon, y
-`--bin CARPETA` los pone en otro sitio. La instalación normal (y por tanto
+inmediato. Si la carpeta cambia de lugar, vuelva a ejecutarlo. No descarga
+nada ni crea un entorno de Python. Reemplaza las órdenes de una instalación
+normal (§2.1); otro enlace del mismo nombre no se toca salvo con `--force`,
+y un archivo nunca. `--link --uninstall` quita solo los enlaces a este clon,
+y `--bin CARPETA` los pone en otro sitio. La instalación normal (y por tanto
 los complementos de los editores, que la ejecutan) deja estos enlaces
 intactos.
 
@@ -366,23 +368,22 @@ hacía estos enlaces; `--link` lo sustituye y reconoce los enlaces que hizo.)
 python3 tools/test.py
 ```
 
-ejecuta las pruebas a la vez, cada archivo en un proceso propio, tantos a
-la vez como procesadores haya (`-j N` lo cambia; `-v` muestra cada
-archivo a medida que termina); `python3 -m unittest discover -s tests -v`
-las corre una tras otra. En los dos casos son las pruebas de
-`py-schematron.py` y `py-schematron-all.py`
-(`tests/test_py_schematron.py`), con el Python que las corre, que
-necesita saxonche y lxml; no hace falta nada más.
-Escriben documentos y esquemas pequeños para cada caso en una carpeta
-temporal, con su propia copia de los scripts, de modo que nada queda en
-esta: reglas y mensajes, el *first-match shadowing*, los `let` de todos los
-niveles y `current()`, las reglas rotas y los códigos de salida, los
-documentos mal formados, las fuentes de las reglas (`-s`, `-r`,
-`<?xml-model?>`, `--as`), el caché, un esquema remoto servido por un pequeño
-servidor web local, con `--refresh`, y el informe de texto. La
-pruebas del ODD necesitan las hojas de estilo de TEI en `odds/` y `common/`, y
-las de `py-schematron-all.py` necesitan jing; sin ellas se omiten. Las pruebas no leen tu propia `TEI_STYLESHEETS` ni la configuración de
-ODD2RNG.
+ejecuta las pruebas a la vez, cada archivo en un proceso propio, tantos a la
+vez como procesadores haya (`-j N` lo cambia; `-v` muestra cada archivo a
+medida que termina); `python3 -m unittest discover -s tests -v` las corre
+una tras otra. En los dos casos son las pruebas de `py-schematron.py` y
+`py-schematron-all.py` (`tests/test_py_schematron.py`), con el Python que
+las corre, que necesita saxonche y lxml; no hace falta nada más. Escriben
+documentos y esquemas pequeños para cada caso en una carpeta temporal, con
+su propia copia de los scripts, de modo que nada queda en esta: reglas y
+mensajes, el *first-match shadowing*, los `let` de todos los niveles y
+`current()`, las reglas rotas y los códigos de salida, los documentos mal
+formados, las fuentes de las reglas (`-s`, `-r`, `<?xml-model?>`, `--as`),
+el caché, un esquema remoto servido por un pequeño servidor web local, con
+`--refresh`, y el informe de texto. Las pruebas del ODD necesitan las hojas
+de estilo de TEI en `odds/` y `common/`, y las de `py-schematron-all.py`
+necesitan jing; sin ellas se omiten. Las pruebas no leen la
+`TEI_STYLESHEETS` del entorno ni la configuración de ODD2RNG.
 
 `tests/test_installers.py` prueba el instalador de §2.1 sin red ni pip:
 las carpetas de cada sistema, las órdenes que escribe, una actualización
@@ -411,15 +412,15 @@ sigan funcionando); los originales solo se leen. Sus propias pruebas están
 en `tests/test_corpus_check.py`.
 
 En GitHub las pruebas corren en cada *push* y cada lunes
-(`.github/workflows/tests.yml`), con jing y las dos hojas de estilo, de
-modo que ninguna se salta, después de una revisión estática del código en
-Python con [ruff](https://docs.astral.sh/ruff/) (sus reglas están en
-`ruff.toml`: errores como nombres sin definir o importaciones sin usar, no
-el estilo; aquí se ejecuta con `ruff check .`). Otra tarea instala py-schematron de verdad con
-`installers/` en Linux y Windows, como lo haría un usuario, y luego
-ejecuta la orden, valida un documento y lo desinstala; también en macOS
-para las etiquetas de cada versión, la corrida de los lunes y las que se
-lanzan a mano, porque GitHub a menudo no tiene un Mac libre.
+(`.github/workflows/tests.yml`), con jing y las dos hojas de estilo, de modo
+que ninguna se salta, después de una revisión estática del código en Python
+con [ruff](https://docs.astral.sh/ruff/) (sus reglas están en `ruff.toml`:
+errores como nombres sin definir o importaciones sin usar, no el estilo;
+aquí se ejecuta con `ruff check .`). Otra tarea instala py-schematron de
+verdad con `installers/` en Linux y Windows, como lo haría un usuario, y
+luego ejecuta la orden, valida un documento y lo desinstala; también en
+macOS para las etiquetas de cada versión, la corrida de los lunes y las que
+se lanzan a mano, porque GitHub a menudo no tiene un Mac libre.
 
 ## 3. Uso
 
@@ -462,7 +463,7 @@ Sin `-o/-s/-r`, el script lee las PIs `xml-model` del primer documento y:
    junto al script (nombre = hash de la URL + nombre original) y se reutiliza
    en corridas siguientes; `--refresh` fuerza la redescarga. Nota: a
    diferencia del caché por mtime, el de URL no detecta actualizaciones
-   remotas — tras una release nueva del esquema, usa `--refresh`.
+   remotas — tras una release nueva del esquema, use `--refresh`.
 3. **Clasifica por contenido real**, no por extensión ni por lo declarado:
    raíz RelaxNG → cosecha; raíz ISO Schematron → uso directo; raíz TEI
    (ODD) → extracción. Con varios documentos, el esquema se detecta del
@@ -520,50 +521,53 @@ python3 py-schematron.py -s smed-schema.sch ed_lat.xml || echo "hay pendientes"
 ### 3.2 Extensión de VS Code
 
 La extensión para Visual Studio Code tiene su propio repositorio,
-[py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode), y está en el
-[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=NicolasVaughan.validate-schematron) como *Schematron Validator
-(py-schematron)*. Ejecuta su copia de `py-schematron.py --json`, y jing
-cuando el esquema es RelaxNG, y muestra los resultados como diagnósticos en
-el editor y en el panel Problemas:
+[py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode), y
+está en el [Visual Studio
+Marketplace](https://marketplace.visualstudio.com/items?itemName=NicolasVaughan.validate-schematron)
+como *Schematron Validator (py-schematron)*. Ejecuta su copia de
+`py-schematron.py --json`, y jing cuando el esquema es RelaxNG, y muestra
+los resultados como diagnósticos en el editor y en el panel Problemas:
 
 - **Cuándo:** mientras se escribe (cuando la escritura se detiene medio
   segundo, un ajuste), al abrir y al guardar, en cada archivo `.xml` con un
   `<?xml-model?>`. El texto sin guardar se valida a partir de una copia
-  temporal privada; tu archivo nunca se escribe.
+  temporal privada; el archivo mismo nunca se escribe.
 - **Qué se ve:** cada error subrayado, con su mensaje al pasar el puntero y
   su capa (**Schematron**, **RelaxNG**, o **XML** cuando el documento no
   está bien formado); un elemento mal escrito se marca donde se abrió. La
   barra de estado muestra el resultado del archivo actual: una marca cuando
-  está limpio, el número de problemas, o "failed" cuando la validación no
+  está limpio, el número de problemas, o “failed” cuando la validación no
   pudo ejecutarse.
 - **Órdenes** (Ctrl+Shift+P, "Schematron"): *Validate Current File*,
   *Refresh Schema* (volver a descargar un esquema remoto que cambió),
   *Install saxonche and lxml…*, *Select Python Interpreter…*, *Go to
   Rule*, *Show Output*, *Clear Diagnostics* y *About*.
 
-**Instalación:** desde la vista de extensiones (busca "Schematron
-Validator"), o con el `.vsix` de una versión publicada de
-py-schematron-vscode y `code --install-extension validate-schematron-*.vsix`.
-Luego ejecuta *Schematron: Install saxonche and lxml…*, que los instala con
-la copia del instalador de py-schematron que trae la extensión (§2.1); o
-indica en `schematron.pythonPath` un Python que los tenga. Ajustes, requisitos, cómo
+**Instalación:** desde la vista de extensiones (busque “Schematron
+Validator”), o con el `.vsix` de una versión publicada de
+py-schematron-vscode y
+`code --install-extension validate-schematron-*.vsix`. Luego ejecute
+*Schematron: Install saxonche and lxml…*, que los instala con la copia del
+instalador de py-schematron que trae la extensión (§2.1); o indique en
+`schematron.pythonPath` un Python que los tenga. Ajustes, requisitos, cómo
 compilarla y otros detalles en su
-[README](https://github.com/nivaca/py-schematron-vscode#schematron-validator-for-vs-code) (en inglés).
+[README](https://github.com/nivaca/py-schematron-vscode#schematron-validator-for-vs-code)
+(en inglés).
 
 ### 3.3 Paquete de Emacs
 
 El paquete de Emacs tiene su propio repositorio,
-[py-schematron.el](https://github.com/nivaca/py-schematron.el). Es un comprobador
-de Flycheck y un backend de Flymake para Emacs 31 o posterior, y usa
-Flycheck cuando está instalado. Ejecuta su copia de `py-schematron.py
---json` igual que la extensión de VS Code, con jing para los esquemas
-RelaxNG, y muestra los resultados en el búfer: cada problema subrayado, su
-mensaje cuando el cursor está encima, con su capa (Schematron, RelaxNG o
-XML) y su pattern, y todos en la lista del comprobador. En nxml-mode le da
-además a nxml el esquema RelaxNG del documento (convertido con trang), de
-modo que `C-RET` completa los elementos y atributos que el esquema permite.
-Comprueba mientras se escribe, a partir de una copia temporal privada, y una
-comprobación nueva cancela la que sigue en marcha.
+[py-schematron.el](https://github.com/nivaca/py-schematron.el). Es un
+comprobador de Flycheck y un backend de Flymake para Emacs 31 o posterior, y
+usa Flycheck cuando está instalado. Ejecuta su copia de
+`py-schematron.py --json` igual que la extensión de VS Code, con jing para
+los esquemas RelaxNG, y muestra los resultados en el búfer: cada problema
+subrayado, su mensaje cuando el cursor está encima, con su capa (Schematron,
+RelaxNG o XML) y su pattern, y todos en la lista del comprobador. En
+nxml-mode le da además a nxml el esquema RelaxNG del documento (convertido
+con trang), de modo que `C-RET` completa los elementos y atributos que el
+esquema permite. Comprueba mientras se escribe, a partir de una copia
+temporal privada, y una comprobación nueva cancela la que sigue en marcha.
 
 **Instalación**, con Straight:
 
@@ -571,20 +575,21 @@ comprobación nueva cancela la que sigue en marcha.
 (use-package py-schematron
   :straight (:host github :repo "nivaca/py-schematron.el")
   :hook (nxml-mode . py-schematron-mode))
-(setopt trusted-content '("~/ruta/a/tus/ediciones/"))
+(setopt trusted-content '("~/ruta/a/mis/ediciones/"))
 ```
 
 o con package-vc, `(package-vc-install '(py-schematron :url
 "https://github.com/nivaca/py-schematron.el"))`. Luego `M-x
 py-schematron-setup` instala saxonche y lxml con la copia del instalador de
-py-schematron que trae el paquete (§2.1). Flymake solo comprueba los archivos de
-`trusted-content`, y el paquete respeta esa regla también con Flycheck:
-Saxon ejecuta el esquema que nombra el documento, y su XPath puede leer
-archivos y pedir URL. Hasta la versión 0.2.0 el paquete estaba en la
+py-schematron que trae el paquete (§2.1). Flymake solo comprueba los
+archivos de `trusted-content`, y el paquete respeta esa regla también con
+Flycheck: Saxon ejecuta el esquema que nombra el documento, y su XPath puede
+leer archivos y pedir URL. Hasta la versión 0.2.0 el paquete estaba en la
 carpeta `emacs/` de este repositorio; las recetas que apuntan aquí (con
 `:lisp-dir "emacs"` o `:files ("emacs/*.el")`) deben cambiarse por la de
 arriba. La configuración, las órdenes, trang y las pruebas están en su
-[README](https://github.com/nivaca/py-schematron.el#py-schematron-for-emacs) (en inglés).
+[README](https://github.com/nivaca/py-schematron.el#py-schematron-for-emacs)
+(en inglés).
 
 ### 3.4 Las copias de py-schematron.py en los complementos
 
@@ -619,13 +624,12 @@ historial de versiones (§11) o las de `--notes ARCHIVO`. Comprueba que todo
 esté guardado en git y que la etiqueta sea nueva, corre las pruebas, hace el
 zip (`tools/bundle-zip.py`), etiqueta el commit, sube `main` y la etiqueta a
 GitHub, crea allí la versión con `gh`, adjunta el zip y lo vuelve a
-descargar para compararlo con el local. Un paso ya hecho se
-salta, así que tras un fallo basta con volver a correrlo. Si
-`PY_SCHEMATRON_CORPUS` indica tus documentos, corre además la comprobación
-del corpus (§2.3) después de las pruebas, y se detiene si algún resultado
-cambió; `--accept-corpus-changes` lo deja seguir cuando el cambio es
-buscado. En cada
-complemento el mismo script publica el complemento, con las notas de su
+descargar para compararlo con el local. Un paso ya hecho se salta, así que
+tras un fallo basta con volver a correrlo. Si `PY_SCHEMATRON_CORPUS` indica
+los documentos, corre además la comprobación del corpus (§2.3) después de
+las pruebas, y se detiene si algún resultado cambió;
+`--accept-corpus-changes` lo deja seguir cuando el cambio es buscado. En
+cada complemento el mismo script publica el complemento, con las notas de su
 registro de cambios, y antes comprueba que su copia de `py-schematron.py`
 sea igual a esta. El zip, su firma y `SHA256SUMS` se hacen en
 `build/release/`, y el depósito para Zenodo en `build/zenodo/`; las dos
@@ -637,11 +641,12 @@ fuente del depósito, el más nuevo de cada uno.
 
 - **Caché de extracción**: con `-o`, el `.sch` se escribe junto al ODD
   (mismo nombre, extensión `.sch`); con `-r`, junto al RNG (extensión
-  `.harvested.sch`). Solo se regeneran si el mtime de la fuente **o del propio
-  script** es posterior — actualizar `py-schematron.py` invalida automáticamente
-  todos los derivados, de modo que un generador corregido nunca convive con
-  derivados producidos por la versión defectuosa. El mensaje `[caché] ... está al día` lo indica. Para forzar la
-  regeneración: `touch` a la fuente o borrar el derivado.
+  `.harvested.sch`). Solo se regeneran si el mtime de la fuente **o del
+  propio script** es posterior — actualizar `py-schematron.py` invalida
+  automáticamente todos los derivados, de modo que un generador corregido
+  nunca convive con derivados producidos por la versión defectuosa. El
+  mensaje `[caché] ... está al día` lo indica. Para forzar la regeneración:
+  `touch` a la fuente o borrar el derivado.
 - **Prefijos de namespace**: se leen de los `<ns>` del propio `.sch`
   (actualmente solo `tei:`). No hay nada que configurar a mano.
 - **Sin archivo de configuración**: todo el estado observable está en la
@@ -768,22 +773,22 @@ documento. Dos rutas:
 - **Ruta pragmática (recomendada)**: `-r tei_all.rng`. El RelaxNG que
   distribuyen TEI y oXygen (`frameworks/tei/xml/tei/custom/schema/relaxng/`)
   lleva embebidas exactamente las mismas reglas; el script las cosecha,
-  deduplica y ejecuta. Recuerda que con un esquema estándar la proporción se
-  invierte respecto a smed: el grueso de la validación es la capa RelaxNG
+  deduplica y ejecuta. Recuérdese que con un esquema estándar la proporción
+  se invierte respecto a smed: el grueso de la validación es la capa RelaxNG
   (Jing) y el Schematron de P5 aporta solo unas decenas de co-restricciones
   — aquí el runner es el complemento, no el plato principal.
 
-**De dónde obtener `tei_all.rng`** (no lo generes: se distribuye compilado,
-con el Schematron de las Guidelines embebido):
+**De dónde obtener `tei_all.rng`** (no hay que generarlo: se distribuye
+compilado, con el Schematron de las Guidelines embebido):
 
 ```sh
 # release oficial de TEI (la más reciente):
 curl -sLO https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng
-# o el que trae tu oXygen (misma versión de P5 que tu editor):
+# o el que trae oXygen (la misma versión de P5 que el editor):
 #   $OXYGEN_HOME/frameworks/tei/xml/tei/custom/schema/relaxng/tei_all.rng
 ```
 
-Elige **una** fuente y úsala para ambas capas: mezclar el `.rng` de oXygen
+Elija **una** fuente y úsela para ambas capas: mezclar el `.rng` de oXygen
 en Jing con el de tei-c.org en el runner (o viceversa) puede producir
 discrepancias entre capas por diferencia de versión de P5.
 
@@ -794,7 +799,7 @@ jing tei_all.rng documento.xml && python3 py-schematron.py -r tei_all.rng docume
 ```
 
 El `&&` corta en la primera capa que falle; tras el runner, `$? -eq 1`
-significa inequívocamente "infracciones Schematron" (no error de entorno,
+significa inequívocamente “infracciones Schematron” (no error de entorno,
 que es 3). La primera corrida cosecha a `tei_all.harvested.sch` (muchos más
 patterns que un esquema de proyecto: tei_all incluye todos los módulos);
 las siguientes usan el caché.
@@ -865,7 +870,8 @@ Decisiones que conviene no re-litigar sin releer la historia del proyecto:
 
 | Versión | Fecha | Cambios |
 |---|---|---|
-| **2.10** | 2026-12-29 | Basta Python 3.14 o posterior (antes, 3.15), para el programa, los instaladores y las herramientas. Con 3.14 los scripts escriben ellos mismos en UTF-8, sea cual sea la codificación del sistema, y en Windows los editores leen bien sus mensajes. 98 pruebas. La validación es la misma |
+| **2.11** | 2027-01-01 | La documentación, revisada en español y en inglés; el README en español trata de usted a quien lo lee. El programa es el mismo |
+| 2.10 | 2026-12-29 | Basta Python 3.14 o posterior (antes, 3.15), para el programa, los instaladores y las herramientas. Con 3.14 los scripts escriben ellos mismos en UTF-8, sea cual sea la codificación del sistema, y en Windows los editores leen bien sus mensajes. 98 pruebas. La validación es la misma |
 | 2.9 | 2026-12-01 | Las versiones se publican solo en GitHub: el instalador descarga solo de GitHub, `--about` nombra los repositorios de GitHub y el repositorio de Codeberg ya no se mantiene al día. Las pruebas en Windows y macOS corren solo cuando el flujo se inicia a mano. La validación es la misma |
 | 2.8 | 2026-12-01 | Los complementos de los editores instalan saxonche y lxml por sí mismos: llevan `installers/` y lo ejecutan cuando se les pide (VS Code: *Schematron: Install saxonche and lxml…*; Emacs: `M-x py-schematron-setup`), y sus copias del programa encuentran las hojas de TEI que descargó el instalador (`-o` busca también en su carpeta, al final). Un solo instalador en lugar de dos: `installers/install.sh --link` sustituye a `py-schematron-install.py`. El informe de texto concuerda en número con una sola infracción. Las versiones se firman y se depositan en Zenodo. 92 pruebas. La validación es la misma |
 | 2.7 | 2026-11-21 | `docs/THIRD-PARTY.md` y `docs/THIRD-PARTY_es.md`: el software libre que usa el programa, y la licencia de cada uno, desde aquello con lo que corre (Python, saxonche, lxml, jing, las TEI Stylesheets) hasta las herramientas con que se desarrolla y se prueba. Las descripciones están al día con la 2.6. La validación es la misma |

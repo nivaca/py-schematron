@@ -1,4 +1,4 @@
-# py-schematron 2.10: descripción
+# py-schematron 2.11: descripción
 
 ## Análisis
 
@@ -37,7 +37,7 @@ Con varios documentos, `--jobs N` los reparte entre N procesos, cada uno con su 
 
 ## Implementación
 
-Está escrito en Python 3.14 o superior, con dos bibliotecas, saxonche y lxml, en unas 2700 líneas; la extensión, en unas 800 de TypeScript, y el paquete de Emacs, en unas 1550 de Emacs Lisp.
+Está escrito en Python 3.14 o posterior, con dos bibliotecas, saxonche y lxml, en unas 2700 líneas; la extensión, en unas 800 de TypeScript, y el paquete de Emacs, en unas 1550 de Emacs Lisp.
 
 Antes se probaron implementaciones hechas. pyschematron tardaba minutos sobre el corpus, por las búsquedas `//*[@xml:id=…]` de las reglas; jing no admite `queryBinding="xslt2"`; SchXslt exigía administrar más archivos XSLT. Saxon, mediante saxonche, ya era una dependencia del proyecto, corre a la velocidad de C, y su XPath 3.1 es un superconjunto del de oXygen, de modo que `matches()`, `tokenize()`, `some`/`every` y `let` se comportan igual.
 
@@ -65,7 +65,7 @@ El paquete de Emacs tiene 52 pruebas de ERT, que corren en un Emacs sin pantalla
 
 ## Plataforma
 
-py-schematron.py necesita Python 3.14 o superior, con saxonche y lxml; jing es opcional, para la capa estructural. La ruta del ODD (`-o`) necesita además `extract-isosch.xsl` y `common/functions.xsl` de las TEI Stylesheets, junto al script, o la carpeta de un clon completo de las TEI Stylesheets, que toma de `--stylesheets`, de `TEI_STYLESHEETS` o de la configuración de ODD2RNG, el script hermano que hace el RelaxNG a partir de un ODD; así ambos programas usan las mismas hojas de estilo. El paquete de Emacs necesita Emacs 31 o posterior. Windows no tiene una orden `jing`: allí ambos complementos, como py-schematron-all.py, ejecutan con Java un `jing.jar` indicado en sus ajustes o en la variable `JING_JAR`. La extensión necesita Visual Studio Code 1.85 o posterior; en Linux conviene la versión nativa (RPM o deb) y no la Flatpak, que no ve el Python ni el jing del sistema.
+py-schematron.py necesita Python 3.14 o posterior, con saxonche y lxml; jing es opcional, para la capa estructural. La ruta del ODD (`-o`) necesita además `extract-isosch.xsl` y `common/functions.xsl` de las TEI Stylesheets, junto al script, o la carpeta de un clon completo de las TEI Stylesheets, que toma de `--stylesheets`, de `TEI_STYLESHEETS` o de la configuración de ODD2RNG, el script hermano que hace el RelaxNG a partir de un ODD; así ambos programas usan las mismas hojas de estilo. El paquete de Emacs necesita Emacs 31 o posterior. Windows no tiene una orden `jing`: allí ambos complementos, como py-schematron-all.py, ejecutan con Java un `jing.jar` indicado en sus ajustes o en la variable `JING_JAR`. La extensión necesita Visual Studio Code 1.85 o posterior; en Linux conviene la versión nativa (RPM o deb) y no la Flatpak, que no ve el Python ni el jing del sistema.
 
 Hasta la versión 2.1 el programa suponía una máquina con Linux y un python3 adecuado en el PATH. Desde entonces tiene instaladores para Linux, macOS y Windows, según el modelo de los de py-foliation: un script de shell y otro de PowerShell buscan Python 3.14 o posterior y ejecutan un install.py común, que descarga la última versión, crea un entorno de Python propio con saxonche y lxml, descarga las dos hojas de estilo de TEI y escribe las órdenes. Una vez instalado, solo necesita internet para descargar los esquemas remotos la primera vez, o al refrescarlos, y nunca escribe en los documentos que valida.
 

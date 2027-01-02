@@ -2,7 +2,7 @@
 
 *(Español: [README_es.md](README_es.md))*
 
-**Version 2.10** (`py-schematron.py --version`, `--about`)
+**Version 2.11** (`py-schematron.py --version`, `--about`)
 
 Schematron-layer validator for the SMTrad project. It extracts the ISO
 Schematron rules embedded in the ODD (`smed-schema.xml`) and runs them
@@ -13,20 +13,25 @@ in verbose mode, the line number and `xml:id` of every offender.
 - **The command line** (`py-schematron.py`) runs the Schematron rules of a
   document's schema (an ODD, an ISO Schematron file, or a RelaxNG with the
   rules embedded), which it finds by itself in the document's
-  `<?xml-model?>`. **`py-schematron-all.py`** adds the structural layer, RelaxNG
-  with jing, and gives one verdict for both (until 2.1 it was a shell
-  script, `py-schematron-all.sh`; that name still works). See [Usage](#3-usage).
+  `<?xml-model?>`. **`py-schematron-all.py`** adds the structural layer,
+  RelaxNG with jing, and gives one verdict for both (until 2.1 it was a
+  shell script, `py-schematron-all.sh`; that name still works). See
+  [Usage](#3-usage).
 - **The VS Code extension**
-  ([py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode)) shows the same results in the
-  editor, **as you type**: errors underlined in the text, their messages on
-  hover, all of them in the Problems panel (Schematron, RelaxNG and
-  well-formedness), and the count in the status bar. It is on the
-  [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=NicolasVaughan.validate-schematron) as *Schematron Validator
-  (py-schematron)*. See [VS Code extension](#32-vs-code-extension).
-- **The Emacs package** ([py-schematron.el](https://github.com/nivaca/py-schematron.el), Emacs 31 or
-  later) does the same with Flycheck or Flymake: problems underlined as you
-  type, the message under the cursor, all of them in the checker's list, and
-  completion from the document's schema. See [Emacs package](#33-emacs-package).
+  ([py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode))
+  shows the same results in the editor, **as you type**: errors underlined
+  in the text, their messages on hover, all of them in the Problems panel
+  (Schematron, RelaxNG and well-formedness), and the count in the status
+  bar. It is on the [Visual Studio
+  Marketplace](https://marketplace.visualstudio.com/items?itemName=NicolasVaughan.validate-schematron)
+  as *Schematron Validator (py-schematron)*. See [VS Code
+  extension](#32-vs-code-extension).
+- **The Emacs package**
+  ([py-schematron.el](https://github.com/nivaca/py-schematron.el), Emacs 31
+  or later) does the same with Flycheck or Flymake: problems underlined as
+  you type, the message under the cursor, all of them in the checker's list,
+  and completion from the document's schema. See [Emacs
+  package](#33-emacs-package).
 
 The two plugins have repositories of their own; each carries a copy of
 `py-schematron.py`, kept in step with this one (§3.4).
@@ -44,9 +49,10 @@ total count.
 
 ## Screenshots
 
-`py-schematron.py` and `py-schematron-all.py` in the terminal, on the example in
-[`docs/example/`](docs/example/) (a short TEI text with deliberate mistakes,
-and a small RelaxNG schema with Schematron rules embedded in it):
+`py-schematron.py` and `py-schematron-all.py` in the terminal, on the
+example in [`docs/example/`](docs/example/) (a short TEI text with
+deliberate mistakes, and a small RelaxNG schema with Schematron rules
+embedded in it):
 
 ![py-schematron.py and py-schematron-all.py in the terminal](docs/img/cli.png)
 
@@ -111,9 +117,10 @@ To see which Python you have, type in a terminal `python3 --version`
 
 - **Linux:** install it with your system's packages: on Fedora,
   `sudo dnf install python3.14`; on Debian and Ubuntu,
-  `sudo apt install python3.14 python3.14-venv` (where your release does
-  not have it yet, the [deadsnakes PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa)
-  does). On Debian and Ubuntu, `python3.14-venv` is needed too.
+  `sudo apt install python3.14 python3.14-venv` (where your release does not
+  have it yet, the [deadsnakes
+  PPA](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) does). On
+  Debian and Ubuntu, `python3.14-venv` is needed too.
 - **macOS:** download the installer from
   [python.org](https://www.python.org/downloads/macos/) and open it, or
   use Homebrew: `brew install python@3.14`.
@@ -140,10 +147,10 @@ py-schematron-all.py document.xml
 
 The commands go into `~/bin` if that folder exists, or else into
 `~/.local/bin`. If the installer says that the folder is not on your PATH
-(so that the terminal answers *command not found*), add it: on macOS,
-whose terminal uses zsh, add the line
-`export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc`; on Linux, to
-`~/.profile` or `~/.bashrc`. Then open a new terminal.
+(so that the terminal answers *command not found*), add it: on macOS, whose
+terminal uses zsh, add the line `export PATH="$HOME/.local/bin:$PATH"` to
+`~/.zshrc`; on Linux, to `~/.profile` or `~/.bashrc`. Then open a new
+terminal.
 
 #### Windows
 
@@ -179,7 +186,8 @@ and, in the folder it makes, run `py installers\install.py --from .`.
    `~/Library/Application Support/py-schematron` (macOS) or
    `%LOCALAPPDATA%\py-schematron` (Windows), it puts:
    - `program/`: the latest release of py-schematron, downloaded from
-     GitHub, with the two TEI stylesheets that `-o` (rules from an ODD) needs, downloaded from
+     GitHub, with the two TEI stylesheets that `-o` (rules from an ODD)
+     needs, downloaded from
      [TEIC/Stylesheets](https://github.com/TEIC/Stylesheets);
    - `venv/`: a Python environment with saxonche and lxml, installed with
      pip.
@@ -227,11 +235,12 @@ schemas. The installer says if jing is missing:
 - **Linux:** `sudo dnf install jing` (Fedora) or `sudo apt install jing`
   (Debian, Ubuntu).
 - **macOS:** `brew install jing-trang`.
-- **Windows:** jing needs Java (`winget install EclipseAdoptium.Temurin.21.JRE`)
-  and `jing.jar`, from the zip of a
-  [jing-trang release](https://github.com/relaxng/jing-trang/releases);
-  then set the variable `JING_JAR` to that `jing.jar` (in *Settings ›
-  System › About › Advanced system settings › Environment Variables*), and
+- **Windows:** jing needs Java
+  (`winget install EclipseAdoptium.Temurin.21.JRE`) and `jing.jar`, from the
+  zip of a [jing-trang
+  release](https://github.com/relaxng/jing-trang/releases); then set the
+  variable `JING_JAR` to that `jing.jar` (in *Settings › System › About ›
+  Advanced system settings › Environment Variables*), and
   `py-schematron-all` runs it with Java.
 
 #### With the editor plugins
@@ -359,23 +368,21 @@ recognises the links it made.)
 python3 tools/test.py
 ```
 
-runs the tests at once, each file in a process of its own, as many at a
-time as there are processors (`-j N` changes it; `-v` shows each file as
-it ends); `python3 -m unittest discover -s tests -v` runs them one after
-the other. Either way, they are the tests of `py-schematron.py`,
-and `py-schematron-all.py`
-(`tests/test_py_schematron.py`), run with the Python that runs them,
-which needs saxonche and lxml; nothing else is needed. They write small
-documents and schemas for each case in a temporary folder, with their own
-copy of the scripts, so nothing lands in this one:
-rules and messages, first-match shadowing, `let`s at every level and
-`current()`, broken rules and the exit codes, malformed documents, the
-sources of rules (`-s`, `-r`, `<?xml-model?>`, `--as`), the cache, a remote
-schema served from a small local web server, with `--refresh`, and the
-text report. The ODD tests need the TEI stylesheets in
-`odds/` and `common/`, and the tests of `py-schematron-all.py` need jing;
-without them they are skipped. The tests do not read your own
-`TEI_STYLESHEETS` or ODD2RNG configuration.
+runs the tests at once, each file in a process of its own, as many at a time
+as there are processors (`-j N` changes it; `-v` shows each file as it
+ends); `python3 -m unittest discover -s tests -v` runs them one after the
+other. Either way, they are the tests of `py-schematron.py`, and
+`py-schematron-all.py` (`tests/test_py_schematron.py`), run with the Python
+that runs them, which needs saxonche and lxml; nothing else is needed. They
+write small documents and schemas for each case in a temporary folder, with
+their own copy of the scripts, so nothing lands in this one: rules and
+messages, first-match shadowing, `let`s at every level and `current()`,
+broken rules and the exit codes, malformed documents, the sources of rules
+(`-s`, `-r`, `<?xml-model?>`, `--as`), the cache, a remote schema served
+from a small local web server, with `--refresh`, and the text report. The
+ODD tests need the TEI stylesheets in `odds/` and `common/`, and the tests
+of `py-schematron-all.py` need jing; without them they are skipped. The
+tests do not read your own `TEI_STYLESHEETS` or ODD2RNG configuration.
 
 `tests/test_installers.py` tests the installer of §2.1 without network or
 pip: the folders of each system, the commands it writes, an update that
@@ -390,16 +397,17 @@ The tests use small documents; the real ones are checked with
 python3 tools/corpus-check.py --corpus ~/editions     # or set PY_SCHEMATRON_CORPUS
 ```
 
-which validates every document with an `<?xml-model?>` under the folder
-with two versions of the program, the last release (or `--against TAG`,
-or `--old FILE`) and this folder's, and lists the documents whose result
-changed: the violations, the rules that could not be evaluated, a
-malformed document, the exit code. It also gives each version's total
-time, and warns about any document the new version validates clearly
-slower (by over 50% and a quarter of a second; `--slower` and
-`--min-seconds` change that), after timing it again on its own. The documents are copied to a temporary folder and validated there
-(with `--as`, so their relative schema references still work); the
-originals are only read. Its own tests are in `tests/test_corpus_check.py`.
+which validates every document with an `<?xml-model?>` under the folder with
+two versions of the program, the last release (or `--against TAG`, or
+`--old FILE`) and this folder's, and lists the documents whose result
+changed: the violations, the rules that could not be evaluated, a malformed
+document, the exit code. It also gives each version's total time, and warns
+about any document the new version validates clearly slower (by over 50% and
+a quarter of a second; `--slower` and `--min-seconds` change that), after
+timing it again on its own. The documents are copied to a temporary folder
+and validated there (with `--as`, so their relative schema references still
+work); the originals are only read. Its own tests are in
+`tests/test_corpus_check.py`.
 
 On GitHub the tests run at every push and every Monday
 (`.github/workflows/tests.yml`), with jing and the two stylesheets, so that
@@ -511,11 +519,12 @@ python3 py-schematron.py -s smed-schema.sch ed_lat.xml || echo "pending issues"
 ### 3.2 VS Code extension
 
 The extension for Visual Studio Code lives in its own repository,
-[py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode), and is on the
-[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=NicolasVaughan.validate-schematron) as *Schematron Validator
-(py-schematron)*. It runs its copy of `py-schematron.py --json`, and jing
-when the schema is RelaxNG, and shows the results as diagnostics in the
-editor and the Problems panel:
+[py-schematron-vscode](https://github.com/nivaca/py-schematron-vscode), and
+is on the [Visual Studio
+Marketplace](https://marketplace.visualstudio.com/items?itemName=NicolasVaughan.validate-schematron)
+as *Schematron Validator (py-schematron)*. It runs its copy of
+`py-schematron.py --json`, and jing when the schema is RelaxNG, and shows
+the results as diagnostics in the editor and the Problems panel:
 
 - **When:** as you type (once typing pauses for half a second, a setting),
   on open and on save, for every `.xml` file with an `<?xml-model?>`.
@@ -533,26 +542,27 @@ editor and the Problems panel:
 
 **Install:** from the Extensions view (search "Schematron Validator"), or
 with the `.vsix` of a release of py-schematron-vscode and
-`code --install-extension validate-schematron-*.vsix`. Then run
-*Schematron: Install saxonche and lxml…*, which installs them with the
-copy of py-schematron's installer that comes with the extension (§2.1);
-or point `schematron.pythonPath` at a Python that has them. Settings, requirements, building
-from source and details are in its
+`code --install-extension validate-schematron-*.vsix`. Then run *Schematron:
+Install saxonche and lxml…*, which installs them with the copy of
+py-schematron's installer that comes with the extension (§2.1); or point
+`schematron.pythonPath` at a Python that has them. Settings, requirements,
+building from source and details are in its
 [README](https://github.com/nivaca/py-schematron-vscode#schematron-validator-for-vs-code).
 
 ### 3.3 Emacs package
 
 The Emacs package lives in its own repository,
-[py-schematron.el](https://github.com/nivaca/py-schematron.el). It is a Flycheck
-checker and a Flymake backend for Emacs 31 or later, and uses Flycheck when
-it is installed. It runs its copy of `py-schematron.py --json` the same way
-the VS Code extension does, with jing for RelaxNG schemas, and shows the
-results in the buffer: each problem underlined, its message when the cursor
-is on it, with its layer (Schematron, RelaxNG or XML) and pattern, and all
-of them in the checker's list. In nxml-mode it also gives nxml the
-document's RelaxNG schema (converted with trang), so that `C-RET` completes
-the elements and attributes the schema allows. It checks as you type, from
-a private temporary copy, and a new check cancels the one still running.
+[py-schematron.el](https://github.com/nivaca/py-schematron.el). It is a
+Flycheck checker and a Flymake backend for Emacs 31 or later, and uses
+Flycheck when it is installed. It runs its copy of `py-schematron.py --json`
+the same way the VS Code extension does, with jing for RelaxNG schemas, and
+shows the results in the buffer: each problem underlined, its message when
+the cursor is on it, with its layer (Schematron, RelaxNG or XML) and
+pattern, and all of them in the checker's list. In nxml-mode it also gives
+nxml the document's RelaxNG schema (converted with trang), so that `C-RET`
+completes the elements and attributes the schema allows. It checks as you
+type, from a private temporary copy, and a new check cancels the one still
+running.
 
 **Install**, with Straight:
 
@@ -566,13 +576,14 @@ a private temporary copy, and a new check cancels the one still running.
 or with package-vc, `(package-vc-install '(py-schematron :url
 "https://github.com/nivaca/py-schematron.el"))`. Then `M-x
 py-schematron-setup` installs saxonche and lxml with the copy of
-py-schematron's installer that comes with the package (§2.1). Flymake checks only files in `trusted-content`, and the
-package keeps that rule with Flycheck too, because the schema a document
-names is run by Saxon, and its XPath can read files and fetch URLs. Until
-version 0.2.0 the package was in the `emacs/` folder of this repository;
-recipes that point here (with `:lisp-dir "emacs"` or `:files
-("emacs/*.el")`) must change to the one above. Settings, commands, trang
-and tests are in its [README](https://github.com/nivaca/py-schematron.el#py-schematron-for-emacs).
+py-schematron's installer that comes with the package (§2.1). Flymake checks
+only files in `trusted-content`, and the package keeps that rule with
+Flycheck too, because the schema a document names is run by Saxon, and its
+XPath can read files and fetch URLs. Until version 0.2.0 the package was in
+the `emacs/` folder of this repository; recipes that point here (with
+`:lisp-dir "emacs"` or `:files ("emacs/*.el")`) must change to the one
+above. Settings, commands, trang and tests are in its
+[README](https://github.com/nivaca/py-schematron.el#py-schematron-for-emacs).
 
 ### 3.4 The plugins' copies of py-schematron.py
 
@@ -600,32 +611,33 @@ python3 tools/release.py --dry-run   # check, test and build; say what would fol
 python3 tools/release.py             # then tag, push and release
 ```
 
-releases the version in `py-schematron.py`, with the notes of its row in
-the version history (§11) or those of `--notes FILE`. It checks that the
-tree is committed and the tag new, runs the tests, makes the zip
+releases the version in `py-schematron.py`, with the notes of its row in the
+version history (§11) or those of `--notes FILE`. It checks that the tree is
+committed and the tag new, runs the tests, makes the zip
 (`tools/bundle-zip.py`), tags the commit, pushes `main` and the tag to
-GitHub, makes the release there with `gh`, attaches the zip, and
-downloads it again to compare it with the local one. A step already done is skipped, so after a failure it can be run again.
-When `PY_SCHEMATRON_CORPUS` names your documents, it also runs the corpus
-check (§2.3) after the tests, and stops if any result changed;
-`--accept-corpus-changes` lets it go on when the change is meant. In each
-plugin the same script releases the plugin, with the notes of its
-changelog, and first checks that its copy of `py-schematron.py` is the
-same as this one. The zip, its signature and `SHA256SUMS` are made in
-`build/release/`, and the deposit for Zenodo in `build/zenodo/`; both are
-deleted at the end, once everything is published. Only the zip (and the
-`.vsix`, in the VS Code extension) and the source archive of the deposit
-stay, in `dist/`, the newest of each.
+GitHub, makes the release there with `gh`, attaches the zip, and downloads
+it again to compare it with the local one. A step already done is skipped,
+so after a failure it can be run again. When `PY_SCHEMATRON_CORPUS` names
+your documents, it also runs the corpus check (§2.3) after the tests, and
+stops if any result changed; `--accept-corpus-changes` lets it go on when
+the change is meant. In each plugin the same script releases the plugin,
+with the notes of its changelog, and first checks that its copy of
+`py-schematron.py` is the same as this one. The zip, its signature and
+`SHA256SUMS` are made in `build/release/`, and the deposit for Zenodo in
+`build/zenodo/`; both are deleted at the end, once everything is published.
+Only the zip (and the `.vsix`, in the VS Code extension) and the source
+archive of the deposit stay, in `dist/`, the newest of each.
 
 ## 4. Configuration and caching
 
 - **Extraction cache**: with `-o`, the `.sch` is written next to the ODD
   (same name, `.sch` extension); with `-r`, next to the RNG
-  (`.harvested.sch` extension). They are regenerated when the mtime of the source **or of the
-  script itself** is newer — updating `py-schematron.py` automatically
-  invalidates all derivatives, so a fixed generator never coexists with
-  derivatives produced by the defective version. The `[caché] ... está al día` message indicates a cache
-  hit. To force regeneration: `touch` the source or delete the derivative.
+  (`.harvested.sch` extension). They are regenerated when the mtime of the
+  source **or of the script itself** is newer — updating `py-schematron.py`
+  automatically invalidates all derivatives, so a fixed generator never
+  coexists with derivatives produced by the defective version. The
+  `[caché] ... está al día` message indicates a cache hit. To force
+  regeneration: `touch` the source or delete the derivative.
 - **Namespace prefixes**: read from the `<ns>` elements of the `.sch`
   itself (currently only `tei:`). Nothing to configure by hand.
 - **No configuration file**: all observable state lives in the command line
@@ -673,9 +685,10 @@ Covered — the exact subset the smed ODD uses:
 
 Not implemented — the script **warns on stderr once per kind** and
 continues: `phase` (all patterns are run), abstract patterns/rules
-(skipped), `diagnostics`, `xsl:key`, and elements from other namespaces such as `sqf:fix` (oXygen Quick Fixes, which
-do not affect verdicts). None of this occurs with the smed ODD; with
-Guidelines Schematron (§7) you will see the `sqf` notice.
+(skipped), `diagnostics`, `xsl:key`, and elements from other namespaces such
+as `sqf:fix` (oXygen Quick Fixes, which do not affect verdicts). None of
+this occurs with the smed ODD; with Guidelines Schematron (§7) you will see
+the `sqf` notice.
 
 ### Performance
 
@@ -850,7 +863,8 @@ Decisions best not re-litigated without rereading the project's history:
 
 | Version | Date | Changes |
 |---|---|---|
-| **2.10** | 2026-12-29 | Python 3.14 or later is enough (it was 3.15), for the program, the installers and the tools. With 3.14 the scripts write UTF-8 themselves, whatever the encoding of the system, so on Windows the editors read their messages right. 98 tests. The validation is the same |
+| **2.11** | 2027-01-01 | The documentation was revised, in English and in Spanish; the Spanish README addresses the reader as “usted”. The program is the same |
+| 2.10 | 2026-12-29 | Python 3.14 or later is enough (it was 3.15), for the program, the installers and the tools. With 3.14 the scripts write UTF-8 themselves, whatever the encoding of the system, so on Windows the editors read their messages right. 98 tests. The validation is the same |
 | 2.9 | 2026-12-01 | Releases are published on GitHub only: the installer downloads from GitHub alone, `--about` names the GitHub repositories, and the Codeberg repository is no longer kept up to date. The tests on Windows and macOS run only when the workflow is started by hand. The validation is the same |
 | 2.8 | 2026-12-01 | The editor plugins install saxonche and lxml themselves: they carry `installers/` and run it on request (VS Code: *Schematron: Install saxonche and lxml…*; Emacs: `M-x py-schematron-setup`), and their copies of the program find the TEI stylesheets the installer downloaded (`-o` looks in its folder too, last). One installer instead of two: `installers/install.sh --link` replaces `py-schematron-install.py`. The text report agrees in number with one offender. Releases are signed and deposited on Zenodo. 92 tests. The validation is the same |
 | 2.7 | 2026-11-21 | `docs/THIRD-PARTY.md` and `docs/THIRD-PARTY_es.md`: the open-source software the program uses, and the licence of each, from what it runs with (Python, saxonche, lxml, jing, the TEI Stylesheets) to the tools used to develop and test it. The descriptions are up to date with 2.6. The validation is the same |
